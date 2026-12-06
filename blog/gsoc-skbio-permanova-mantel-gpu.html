@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GSoC 2026: GPU Support Lands for PERMANOVA and Mantel — scikit-bio</title>
+  <meta name="description" content="Follow-up to the GPU-capable DistanceMatrix work: PERMANOVA and Mantel now dispatch on where the distance matrix actually lives, computing through the Array API when the data is GPU-resident, with...">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Abid Khan">
+  <meta property="og:title" content="GSoC 2026: GPU Support Lands for PERMANOVA and Mantel - scikit-bio">
+  <meta property="og:description" content="Follow-up to the GPU-capable DistanceMatrix work: PERMANOVA and Mantel now dispatch on where the distance matrix actually lives, computing through the Array API when the data is GPU-resident, with...">
+  <meta property="og:url" content="https://abikhn.me/blog/gsoc-skbio-permanova-mantel-gpu.html">
+  <meta property="og:image" content="https://abikhn.me/pf.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GSoC 2026: GPU Support Lands for PERMANOVA and Mantel - scikit-bio">
+  <meta name="twitter:description" content="Follow-up to the GPU-capable DistanceMatrix work: PERMANOVA and Mantel now dispatch on where the distance matrix actually lives, computing through the Array API when the data is GPU-resident, with...">
+  <meta name="twitter:image" content="https://abikhn.me/pf.jpg">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/post.css">
 </head>
@@ -25,7 +36,7 @@
       <h1>GPU Support Lands for PERMANOVA and Mantel</h1>
       <p class="post-hero-lead">Follow-up to the GPU-capable DistanceMatrix work: PERMANOVA and Mantel now dispatch on where the distance matrix actually lives, computing through the Array API when the data is GPU-resident, with the exact same statistical semantics as the NumPy path.</p>
       <div class="post-meta-row">
-        <span class="badge green">PR #2503 opened</span>
+        <span class="badge green">PR #2503 merged</span>
         <span class="badge blue">Array API</span>
         <span class="badge amber">AMD Instinct MI210</span>
         <span class="badge purple">Development branch</span>
