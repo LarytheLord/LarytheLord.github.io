@@ -256,7 +256,14 @@ def center_distance_matrix_numba(D):
             <span class="pr-repo-badge">Milestone 4 · July 2026</span>
             <div>
               <h4><a href="gsoc-skbio-permanova-mantel-gpu.html">GPU Support Lands for PERMANOVA and Mantel</a></h4>
-              <p>PERMANOVA and Mantel now dispatch on where the distance matrix lives, computing through the Array API on a GPU-resident matrix with the exact same semantics as the NumPy path (PR #2503, in review).</p>
+              <p>PERMANOVA and Mantel now dispatch on where the distance matrix lives, computing through the Array API on a GPU-resident matrix with the exact same semantics as the NumPy path (PR #2503, merged).</p>
+            </div>
+          </div>
+          <div class="pr-entry">
+            <span class="pr-repo-badge">Milestone 5 &middot; December 2026</span>
+            <div>
+              <h4><a href="gsoc-milestone-5-permdisp-gpu-condensed.html">PERMDISP on the GPU, and Faster Condensed Matrices</a></h4>
+              <p>PERMDISP gets a GPU kernel for NVIDIA and AMD (#2597, #2649), the NVIDIA kernels move to numba-cuda-mlir (#2622), and Mantel on a condensed matrix gets about 5x faster (#2706). All merged.</p>
             </div>
           </div>
         </div>

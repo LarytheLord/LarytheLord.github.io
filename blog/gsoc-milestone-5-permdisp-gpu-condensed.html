@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSoC 2026: PERMDISP on the GPU and Faster Condensed Matrices</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/post.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="nav-container">
+      <h1><a href="../index.html">Abid Khan</a></h1>
+      <a href="index.html" class="nav-back">← All Posts</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="post-hero">
+    <div class="post-hero-inner">
+      <span class="post-eyebrow">GSoC 2026 &middot; Milestone 5 &middot; scikit-bio</span>
+      <h1>PERMDISP on the GPU, and Faster Condensed Matrices</h1>
+      <p class="post-hero-lead">What got merged after the PERMANOVA and Mantel GPU work: a PERMDISP GPU kernel that runs on NVIDIA and AMD, a switch to numba-cuda-mlir, and about a 5x speedup for Mantel on condensed matrices.</p>
+      <div class="post-meta-row">
+        <span class="badge green">All merged</span>
+        <span class="badge blue">NVIDIA + AMD</span>
+        <span class="badge amber">36 merged PRs</span>
+      </div>
+      <div class="post-hero-links">
+        <a href="gsoc-scikit-bio-numba.html#milestones" class="btn-primary">&larr; GSoC hub</a>
+        <a href="gsoc-skbio-permanova-mantel-gpu.html" class="btn-ghost">&larr; Milestone 4</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="post-layout">
+    <aside class="post-toc">
+      <div class="toc-title">Contents</div>
+      <ul class="toc-list">
+        <li><a href="#permdisp">PERMDISP on the GPU</a></li>
+        <li><a href="#mlir">numba-cuda-mlir</a></li>
+        <li><a href="#condensed">Condensed matrices</a></li>
+        <li><a href="#lessons">What I learned</a></li>
+        <li><a href="#next">Where this ends up</a></li>
+      </ul>
+    </aside>
+
+    <article class="post-article">
+      <section id="permdisp">
+        <span class="section-label">GPU</span>
+        <h2>PERMDISP on the GPU</h2>
+        <p>PERMDISP was the last of the three distance tests without a GPU path. <a href="https://github.com/scikit-bio/scikit-bio/pull/2597">#2597</a> added a Numba GPU kernel for it. The same kernel source runs on CUDA and on ROCm. <a href="https://github.com/scikit-bio/scikit-bio/pull/2649">#2649</a> followed, so the kernel only reads each group's own samples instead of the whole matrix.</p>
+        <p>I checked it on an RTX 4060 and on AMD cards against the CPU result. The largest difference was 2.7e-15 for the centroid test and 4.4e-16 for the median test.</p>
+      </section>
+
+      <section id="mlir">
+        <span class="section-label">Compiler</span>
+        <h2>numba-cuda-mlir</h2>
+        <p>The maintainers picked numba-cuda-mlir, NVIDIA's newer compiler for Numba CUDA kernels, so <a href="https://github.com/scikit-bio/scikit-bio/pull/2622">#2622</a> makes the NVIDIA kernels use it when it is installed. The older path still works.</p>
+      </section>
+
+      <section id="condensed">
+        <span class="section-label">Memory</span>
+        <h2>Condensed matrices</h2>
+        <p>A distance matrix can be stored in condensed form, only the upper triangle. Three fixes came out of testing that on a GPU and at large sizes:</p>
+        <ul>
+          <li><a href="https://github.com/scikit-bio/scikit-bio/pull/2664">#2664</a>: a condensed matrix on the GPU made PERMANOVA and Mantel raise an error. They now expand it on the device first.</li>
+          <li><a href="https://github.com/scikit-bio/scikit-bio/pull/2671">#2671</a>: PCoA centers a condensed input in place instead of making a full copy.</li>
+          <li><a href="https://github.com/scikit-bio/scikit-bio/pull/2706">#2706</a>: the Mantel kernel reads the condensed matrix through dense 32-row panels, with the same statistic and p-value.</li>
+        </ul>
+        <p>Timings for Mantel (Pearson, 999 permutations, condensed matrix, Numba engine), taken from the pull request:</p>
+        <table class="data-table">
+          <thead><tr><th>n</th><th>Ryzen 9 7940HS before</th><th>after</th><th>EPYC 7V13 before</th><th>after</th></tr></thead>
+          <tbody>
+            <tr><td class="td-em">5,000</td><td>14.1 s</td><td>2.5 s</td><td>21.8 s</td><td>2.9 s</td></tr>
+            <tr><td class="td-em">10,000</td><td>60.5 s</td><td>11.3 s</td><td>92.3 s</td><td>11.3 s</td></tr>
+            <tr><td class="td-em">25,145</td><td>387.8 s</td><td>81.3 s</td><td>787.8 s</td><td>135.6 s</td></tr>
+          </tbody>
+        </table>
+        <p>Memory use at n=25,145 stays the same, about 13 GB on both machines.</p>
+      </section>
+
+      <section id="lessons">
+        <span class="section-label">Notes</span>
+        <h2>What I learned</h2>
+        <ul>
+          <li><strong>Coverage can miss GPU kernels.</strong> Codecov has no data for the body of a Numba GPU kernel, so it shows neither hit nor missed. Only the host-side code around it counts.</li>
+          <li><strong>A test on one backend says little about another.</strong> The condensed-matrix error only showed up with a device array, and an older seed bug only showed up when a GPU kernel fell back to the CPU.</li>
+          <li><strong>Maintainers review one idea at a time.</strong> Short pull requests with a table of numbers got merged faster than big ones.</li>
+        </ul>
+      </section>
+
+      <section id="next">
+        <span class="section-label">Ahead</span>
+        <h2>Where this ends up</h2>
+        <p>That makes 36 merged pull requests in scikit-bio. Next I want to keep the integer-scaled distance matrix work (<a href="https://github.com/scikit-bio/scikit-bio/issues/2290">#2290</a>) going with the maintainers and finish keeping condensed input through the Spearman Mantel path.</p>
+      </section>
+    </article>
+  </div>
+
+  <nav class="post-footer-nav">
+    <a href="gsoc-skbio-permanova-mantel-gpu.html" class="btn-ghost">&larr; Milestone 4</a>
+    <a href="gsoc-scikit-bio-numba.html#milestones" class="btn-ghost">GSoC hub &rarr;</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <strong>Abid Khan</strong>
+      <span class="footer-muted">Builder, Operator, Shipper</span>
+    </div>
+    <div class="footer-links">
+      <a href="../index.html">Portfolio</a>
+      <a href="index.html">Blog</a>
+      <a href="https://github.com/LarytheLord" target="_blank">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
