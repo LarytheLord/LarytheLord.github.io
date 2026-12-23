@@ -48,7 +48,8 @@
     "label": "same-facts-softer-words",
     "url": "https://github.com/LarytheLord/same-facts-softer-words"
    },
-   "blurb": "A solo report for the Apart Research AI x Epistemics sprint (13-15 Nov 2026). I took {{c:sw_incidents}} real regulator incidents (OSHA, CSB, CPSC, FTC, SEC, FDA, EPA) and asked AI judges to compare the company's statement with the regulator's account. {{c:sw_judges}} open-weight judges and Claude Opus 5.5 rated the company wording {{c:sw_gap}} points less wrong on a {{c:sw_scale}} scale. Company statements kept {{c:sw_core}} of the regulator's core facts. A two-step check cut false clearances to {{c:sw_false_clear}}. Navya Nadimpalli did the human validation."
+   "blurb": "A solo report for the Apart Research AI x Epistemics sprint (13-15 Nov 2026). I took {{c:sw_incidents}} real regulator incidents (OSHA, CSB, CPSC, FTC, SEC, FDA, EPA) and asked AI judges to compare the company's statement with the regulator's account. {{c:sw_judges}} open-weight judges and Claude Opus 5.5 rated the company wording {{c:sw_gap}} points less wrong on a {{c:sw_scale}} scale. Company statements kept {{c:sw_core}} of the regulator's core facts. A two-step check cut false clearances to {{c:sw_false_clear}}. Navya Nadimpalli did the human validation.",
+   "bench": true
   },
   {
    "id": "values-laundering",
@@ -91,21 +92,6 @@
     "url": "https://github.com/LarytheLord/inspect-speciesism-eval"
    },
    "blurb": "A {{c:sb_items}}-item Inspect eval about how models treat animals. My PR to the UK AISI inspect_evals registry (#2056) was closed unmerged on 5 Aug 2026 because of the corpus-licensing policy, not code quality. A separate docs PR (#1978) merged. I also opened a benchmark proposal with EvalScope at a maintainer's invitation. It is not merged. The repo stays live."
-  },
-  {
-   "id": "exp-a1",
-   "zone": "research",
-   "name": "UK ad rulings test (EXP-A1)",
-   "status": "paused",
-   "since": "Dec 2026",
-   "size": "thin",
-   "bench": true,
-   "proof": {
-    "label": "private notes, no public repo",
-    "url": ""
-   },
-   "blurb": "Run on one judge model family only. Not replicated. It stays a note, not a result, until a second family runs.",
-   "short": "One judge family. Not replicated."
   },
   {
    "id": "goai",
@@ -403,7 +389,7 @@
    "id": "guild",
    "zone": "builds",
    "name": "Adventurers Guild",
-   "status": "live",
+   "status": "in progress",
    "since": "Jul 2025",
    "size": "wide",
    "bench": false,
@@ -411,7 +397,7 @@
     "label": "Adventurers-Guild repo",
     "url": "https://github.com/LarytheLord/Adventurers-Guild"
    },
-   "blurb": "A developer marketplace that I turned into an AI-assurance business: a free scanner (rls-open-check) and guides, plus a paid Launch Check. I am the founder. Honest numbers on 28 Nov 2026: {{c:guild_users}} users, {{c:guild_quests}} completed quests, {{c:guild_paid}} paid customers. It has no traction yet."
+   "blurb": "A developer marketplace that I am turning into an AI-assurance business: a free scanner (rls-open-check) and guides, plus a paid Launch Check. I am the founder. It is early stage."
   },
   {
    "id": "knight",
