@@ -1,0 +1,123 @@
+{
+ "_note": "Every number shown on a built page comes from here. tools/check_claims.py fails if a page shows a number that is not an entry in this file. 'value' is the text shown. 'source' says where it was checked and when.",
+ "prs_merged": {
+  "value": "72",
+  "source": "python3 tools/build_ledger.py --count, run 21 Dec 2026: gh search prs --author LarytheLord --merged, excluding own repos, Open-Paws, rebl-network and hackathon team repos"
+ },
+ "prs_repos": {
+  "value": "27",
+  "source": "same run as prs_merged, 21 Dec 2026"
+ },
+ "prs_skbio": {
+  "value": "37",
+  "source": "same run as prs_merged, scikit-bio/scikit-bio only, 21 Dec 2026"
+ },
+ "permanova_speedup": {
+  "value": "8x",
+  "source": "scikit-bio PR #2488 (merged 23 Jun 2026) benchmark table: PERMANOVA Numba vs Cython, 25,145 x 25,145 matrix, 9999 permutations"
+ },
+ "permanova_n": {
+  "value": "25,145",
+  "source": "scikit-bio PR #2488 benchmark table, matrix side length"
+ },
+ "permanova_perms": {
+  "value": "9999",
+  "source": "scikit-bio PR #2488 benchmark table, permutation count"
+ },
+ "permanova_vs_binaries": {
+  "value": "2.5x",
+  "source": "scikit-bio PR #2488, same table: Numba is still about 2.5x slower than scikit-bio-binaries"
+ },
+ "gsoc_hours": {
+  "value": "350",
+  "source": "GSoC 2026 project page for scikit-bio (NumFOCUS), 350-hour size"
+ },
+ "sw_incidents": {
+  "value": "11",
+  "source": "github.com/LarytheLord/same-facts-softer-words, Apart Research sprint report 16 Nov 2026"
+ },
+ "sw_judges": {
+  "value": "5",
+  "source": "same report: 5 open-weight judges, plus Claude Opus 5.5"
+ },
+ "sw_gap": {
+  "value": "4.4 to 6.0",
+  "source": "same report: points less wrong on a 0 to 10 scale, company wording vs regulator account"
+ },
+ "sw_core": {
+  "value": "10 to 40%",
+  "source": "same report: share of the regulator's core facts that company statements kept"
+ },
+ "sw_false_clear": {
+  "value": "0 to 2 of 11",
+  "source": "same report: false clearances after the two-step check"
+ },
+ "vl_families": {
+  "value": "10",
+  "source": "values-laundering repo and CV 5 Dec 2026: ten judge families"
+ },
+ "vl_labs": {
+  "value": "7",
+  "source": "same: the ten families come from seven labs"
+ },
+ "vl_stack": {
+  "value": "12 of 78",
+  "source": "same: stacking three moves beat the best single move in 12 of 78 combinations"
+ },
+ "vl_rejected": {
+  "value": "3",
+  "source": "JUDGe #74, AI4GOOD #204 and TAE workshop submissions, all rejected (second brain, values-laundering note)"
+ },
+ "sb_items": {
+  "value": "106",
+  "source": "github.com/LarytheLord/inspect-speciesism-eval, item count"
+ },
+ "goai_teams": {
+  "value": "20",
+  "source": "GOAI 2026 Track 3 semifinal list, 20 teams in Open Exploration"
+ },
+ "tiger_top1": {
+  "value": "98 of 100",
+  "source": "Tiger ID hackathon notes, 25 Oct 2026: right tiger ranked first in 98 of 100 test photos"
+ },
+ "tiger_photos": {
+  "value": "1,887",
+  "source": "Tiger ID hackathon notes: photo set size"
+ },
+ "tiger_tigers": {
+  "value": "107",
+  "source": "Tiger ID hackathon notes: individual tigers in the set"
+ },
+ "tiger_leopard": {
+  "value": "52 of 100",
+  "source": "Tiger ID hackathon notes: leopards, a search aid only"
+ },
+ "tiger_facilities": {
+  "value": "553",
+  "source": "Tiger ID hackathon notes: facilities in the evidence view"
+ },
+ "guild_users": {
+  "value": "56",
+  "source": "Adventurers Guild admin count, 28 Nov 2026"
+ },
+ "guild_quests": {
+  "value": "0",
+  "source": "Adventurers Guild admin count, completed quests, 28 Nov 2026"
+ },
+ "guild_paid": {
+  "value": "0",
+  "source": "Adventurers Guild, paid customers, 28 Nov 2026"
+ },
+ "nonmerged_zero": {
+  "value": "0",
+  "source": "gh search prs, 21 Dec 2026: merged PRs in pandas-dev/pandas, numpy/numpy, scikit-learn/scikit-learn"
+ },
+ "hack_hours": {
+  "value": "10",
+  "source": "blog/open-permit.html and CV: AFOG prototype built in 10 hours at Code4Compassion Mumbai"
+ },
+ "sw_scale": {
+  "value": "0 to 10",
+  "source": "same-facts-softer-words report: rating scale"
+ }
+}

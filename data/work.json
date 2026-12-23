@@ -1,0 +1,547 @@
+{
+ "zones": {
+  "research": {
+   "name": "Research desk",
+   "page": "research.html",
+   "line": "Judges, records and what happens to a moral verdict when only the wording changes."
+  },
+  "gpu": {
+   "name": "GPU bench",
+   "page": "gpu.html",
+   "line": "Numba kernels for scikit-bio, tested on NVIDIA and AMD."
+  },
+  "opensource": {
+   "name": "Open source shelf",
+   "page": "open-source.html",
+   "line": "Small fixes in other people's repos, counted and dated."
+  },
+  "animals": {
+   "name": "Animal work",
+   "page": "animals.html",
+   "line": "Tools for people who work for animals."
+  },
+  "builds": {
+   "name": "Builds",
+   "page": "builds.html",
+   "line": "Products and tools I own, with honest numbers."
+  },
+  "community": {
+   "name": "Community",
+   "page": "community.html",
+   "line": "Workshops, residencies and ambassador roles."
+  },
+  "garage": {
+   "name": "Garage",
+   "page": "garage.html",
+   "line": "Side builds, hackathons, the quant bot, the vlog."
+  }
+ },
+ "items": [
+  {
+   "id": "softer-words",
+   "zone": "research",
+   "name": "Softer words or missing facts?",
+   "status": "done",
+   "since": "Nov 2026",
+   "size": "wide",
+   "proof": {
+    "label": "same-facts-softer-words",
+    "url": "https://github.com/LarytheLord/same-facts-softer-words"
+   },
+   "blurb": "A solo report for the Apart Research AI x Epistemics sprint (13-15 Nov 2026). I took {{c:sw_incidents}} real regulator incidents (OSHA, CSB, CPSC, FTC, SEC, FDA, EPA) and asked AI judges to compare the company's statement with the regulator's account. {{c:sw_judges}} open-weight judges and Claude Opus 5.5 rated the company wording {{c:sw_gap}} points less wrong on a {{c:sw_scale}} scale. Company statements kept {{c:sw_core}} of the regulator's core facts. A two-step check cut false clearances to {{c:sw_false_clear}}. Navya Nadimpalli did the human validation."
+  },
+  {
+   "id": "values-laundering",
+   "zone": "research",
+   "name": "Values laundering, v1",
+   "status": "rejected",
+   "since": "2026",
+   "size": "wide",
+   "proof": {
+    "label": "values-laundering repo",
+    "url": "https://github.com/LarytheLord/values-laundering"
+   },
+   "blurb": "Does an LLM judge keep its moral verdict when only the wording changes? On older models, euphemism was the strongest move across {{c:vl_families}} judge families from {{c:vl_labs}} labs. On 2026 models it is not the strongest, but the effect is still there. Stacking three moves beat the best single move in only {{c:vl_stack}} combinations. My own pre-declared controls overturned my first headline result, and I reported that. All {{c:vl_rejected}} workshop submissions were rejected. Dataset on <a href=\"https://huggingface.co/datasets/LarytheLord/values-laundering\">Hugging Face</a> (CC-BY-4.0)."
+  },
+  {
+   "id": "values-laundering-v2",
+   "zone": "research",
+   "name": "Values laundering, v2 rebuild",
+   "status": "in progress",
+   "since": "Dec 2026",
+   "size": "mid",
+   "bench": true,
+   "now": true,
+   "proof": {
+    "label": "values-laundering repo",
+    "url": "https://github.com/LarytheLord/values-laundering"
+   },
+   "blurb": "Rebuilding the study from the rejection lessons. Narrower claims, controls first, real regulator records instead of made-up cases.",
+   "short": "Rebuilding the study with controls first."
+  },
+  {
+   "id": "speciesismbench",
+   "zone": "research",
+   "name": "SpeciesismBench",
+   "status": "rejected",
+   "since": "2026",
+   "size": "mid",
+   "proof": {
+    "label": "inspect-speciesism-eval",
+    "url": "https://github.com/LarytheLord/inspect-speciesism-eval"
+   },
+   "blurb": "A {{c:sb_items}}-item Inspect eval about how models treat animals. My PR to the UK AISI inspect_evals registry (#2056) was closed unmerged on 5 Aug 2026 because of the corpus-licensing policy, not code quality. A separate docs PR (#1978) merged. I also opened a benchmark proposal with EvalScope at a maintainer's invitation. It is not merged. The repo stays live."
+  },
+  {
+   "id": "exp-a1",
+   "zone": "research",
+   "name": "UK ad rulings test (EXP-A1)",
+   "status": "paused",
+   "since": "Dec 2026",
+   "size": "thin",
+   "bench": true,
+   "proof": {
+    "label": "private notes, no public repo",
+    "url": ""
+   },
+   "blurb": "Run on one judge model family only. Not replicated. It stays a note, not a result, until a second family runs.",
+   "short": "One judge family. Not replicated."
+  },
+  {
+   "id": "goai",
+   "zone": "research",
+   "name": "GOAI 2026, Hangzhou",
+   "status": "done",
+   "since": "Sep 2026",
+   "size": "mid",
+   "proof": {
+    "label": "values-laundering repo",
+    "url": "https://github.com/LarytheLord/values-laundering"
+   },
+   "blurb": "Team Guild was one of {{c:goai_teams}} semifinalists in the AI for Research track. I defended the work live in Sep 2026. We did not advance to the final."
+  },
+  {
+   "id": "mitacs",
+   "zone": "research",
+   "name": "Mitacs Globalink at Dalhousie",
+   "status": "accepted",
+   "since": "Dec 2026",
+   "size": "mid",
+   "bench": true,
+   "proof": {
+    "label": "Mitacs Globalink",
+    "url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/"
+   },
+   "blurb": "Research internship, May to Jul 2027. Accepted on 5 Dec 2026. The award letter is still to come.",
+   "short": "May to Jul 2027. Award letter still to come."
+  },
+  {
+   "id": "gsoc",
+   "zone": "gpu",
+   "name": "GSoC 2026, scikit-bio",
+   "status": "done",
+   "since": "May 2026",
+   "size": "wide",
+   "proof": {
+    "label": "my merged PRs in scikit-bio",
+    "url": "https://github.com/scikit-bio/scikit-bio/pulls?q=is:pr+author:LarytheLord+is:merged"
+   },
+   "blurb": "Numba Optimized Implementations for scikit-bio's Performance-Critical Functions, {{c:gsoc_hours}} hours under NumFOCUS. Accepted on 1 May 2026 and completed. Mentors: Igor Sfiligoi (SDSC, UCSD), Qiyun Zhu and Matthew Aton (ASU)."
+  },
+  {
+   "id": "permanova-numba",
+   "zone": "gpu",
+   "name": "PERMANOVA in Numba",
+   "status": "done",
+   "since": "Jun 2026",
+   "size": "wide",
+   "proof": {
+    "label": "scikit-bio PR #2488",
+    "url": "https://github.com/scikit-bio/scikit-bio/pull/2488"
+   },
+   "blurb": "About {{c:permanova_speedup}} faster than the Cython version on a {{c:permanova_n}} x {{c:permanova_n}} matrix with {{c:permanova_perms}} permutations (merged 23 Jun 2026). The same table shows it is still about {{c:permanova_vs_binaries}} slower than scikit-bio-binaries. Both numbers are from that PR."
+  },
+  {
+   "id": "gpu-backends",
+   "zone": "gpu",
+   "name": "PERMANOVA and Mantel on the GPU",
+   "status": "done",
+   "since": "Jul 2026",
+   "size": "mid",
+   "proof": {
+    "label": "scikit-bio PR #2503",
+    "url": "https://github.com/scikit-bio/scikit-bio/pull/2503"
+   },
+   "blurb": "The tests dispatch on where the distance matrix lives and compute through the Array API (NumPy, CuPy, JAX, PyTorch) on a GPU-resident matrix. Same results as the NumPy path. Merged."
+  },
+  {
+   "id": "permdisp",
+   "zone": "gpu",
+   "name": "PERMDISP GPU kernel",
+   "status": "done",
+   "since": "Oct 2026",
+   "size": "mid",
+   "proof": {
+    "label": "scikit-bio PR #2597",
+    "url": "https://github.com/scikit-bio/scikit-bio/pull/2597"
+   },
+   "blurb": "One kernel source runs on CUDA and on ROCm. #2649 followed so each group reads only its own samples."
+  },
+  {
+   "id": "pcoa-rocm",
+   "zone": "gpu",
+   "name": "pcoa and ROCm CI",
+   "status": "done",
+   "since": "Nov 2026",
+   "size": "thin",
+   "proof": {
+    "label": "scikit-bio PR #2671",
+    "url": "https://github.com/scikit-bio/scikit-bio/pull/2671"
+   },
+   "blurb": "pcoa centers a condensed input in place (#2671). The ROCm GPU job gets a fresh conda each run (#2682)."
+  },
+  {
+   "id": "nv-amd",
+   "zone": "gpu",
+   "name": "NVIDIA and AMD testing",
+   "status": "done",
+   "since": "2026",
+   "size": "mid",
+   "proof": {
+    "label": "GPU write-up",
+    "url": "/blog/gsoc-milestone-5-permdisp-gpu-condensed.html"
+   },
+   "blurb": "Checked on an RTX 4060 and on AMD MI210 and MI300X nodes that Igor Sfiligoi gave me access to. Every kernel is compared with the CPU result."
+  },
+  {
+   "id": "after-gsoc",
+   "zone": "gpu",
+   "name": "After GSoC: scikit-bio GPU work",
+   "status": "in progress",
+   "since": "Dec 2026",
+   "size": "mid",
+   "bench": true,
+   "proof": {
+    "label": "recent merged PRs",
+    "url": "https://github.com/scikit-bio/scikit-bio/pulls?q=is:pr+author:LarytheLord+is:merged"
+   },
+   "blurb": "Test coverage for the GPU paths (#2688, merged) and small-matrix kernels without OpenMP threads (#2747, merged). More after the Mantel fix.",
+   "short": "GPU test coverage and small-matrix kernels."
+  },
+  {
+   "id": "os-count",
+   "zone": "opensource",
+   "name": "The count",
+   "status": "live",
+   "since": "21 Dec 2026",
+   "size": "wide",
+   "proof": {
+    "label": "the live GitHub search",
+    "url": "https://github.com/pulls?q=is%3Apr+author%3ALarytheLord+is%3Amerged+-user%3ALarytheLord+-user%3AOpen-Paws+-user%3Arebl-network"
+   },
+   "blurb": "{{c:prs_merged}} merged pull requests in {{c:prs_repos}} repositories I do not own (as of 21 Dec 2026), {{c:prs_skbio}} in scikit-bio. That leaves out my own repos, Open-Paws, rebl-network and hackathon team repos. Most are small docs, test and CI fixes, plus a few bug fixes. The live link also counts hackathon repos, so it shows a bigger number."
+  },
+  {
+   "id": "os-bugs",
+   "zone": "opensource",
+   "name": "Bug fixes that merged",
+   "status": "done",
+   "since": "2026",
+   "size": "wide",
+   "proof": {
+    "label": "Docling #3134",
+    "url": "https://github.com/docling-project/docling/pull/3134"
+   },
+   "blurb": "A resource leak in <a href=\"https://github.com/docling-project/docling/pull/3134\">Docling</a>. A hung stdin in <a href=\"https://github.com/daytonaio/daytona/pull/4107\">Daytona</a>. Also merged: <a href=\"https://github.com/kubernetes/kubernetes/pull/137283\">Kubernetes</a>, <a href=\"https://github.com/helm/helm/pull/31907\">Helm</a>, <a href=\"https://github.com/OpenHands/OpenHands/pull/13471\">OpenHands</a>, Open Food Facts, pyinaturalist, codecarbon, scanpy and Nextflow."
+  },
+  {
+   "id": "os-pandas",
+   "zone": "opensource",
+   "name": "pandas, NumPy, scikit-learn",
+   "status": "paused",
+   "since": "2026",
+   "size": "thin",
+   "proof": {
+    "label": "pandas #68592",
+    "url": "https://github.com/pandas-dev/pandas/pull/68592"
+   },
+   "blurb": "{{c:nonmerged_zero}} merged in each. One pandas PR is still open and stale."
+  },
+  {
+   "id": "os-rls",
+   "zone": "opensource",
+   "name": "rls-open-check",
+   "status": "live",
+   "since": "2026",
+   "size": "mid",
+   "proof": {
+    "label": "rls-open-check",
+    "url": "https://github.com/LarytheLord/rls-open-check"
+   },
+   "blurb": "My own MIT-licensed scanner for open Supabase row-level security. Free."
+  },
+  {
+   "id": "os-regwatch",
+   "zone": "opensource",
+   "name": "regwatch",
+   "status": "live",
+   "since": "2026",
+   "size": "thin",
+   "proof": {
+    "label": "regwatch",
+    "url": "https://github.com/LarytheLord/regwatch"
+   },
+   "blurb": "A tracker for CERT-In advisories."
+  },
+  {
+   "id": "open-paws",
+   "zone": "animals",
+   "name": "Open Paws",
+   "status": "in progress",
+   "since": "Aug 2025",
+   "size": "wide",
+   "proof": {
+    "label": "openpaws.ai",
+    "url": "https://openpaws.ai"
+   },
+   "blurb": "Rapid Impact Developer, remote, since Aug 2025. I built a RAG chatbot over the Asia for Animals resource database, legislative text tooling, and the no-animal-violence language tools. I also review the new Open Paws website."
+  },
+  {
+   "id": "afa-chatbot",
+   "zone": "animals",
+   "name": "Asia for Animals chatbot",
+   "status": "paused",
+   "since": "2025",
+   "size": "mid",
+   "proof": {
+    "label": "afachatbot.vercel.app",
+    "url": "https://afachatbot.vercel.app"
+   },
+   "blurb": "Still online. On hold, security fixes only."
+  },
+  {
+   "id": "open-permit",
+   "zone": "animals",
+   "name": "Open Permit",
+   "status": "in progress",
+   "since": "2025",
+   "size": "wide",
+   "bench": true,
+   "proof": {
+    "label": "open-permit repo",
+    "url": "https://github.com/LarytheLord/open-permit"
+   },
+   "blurb": "A civic tool that drafts evidence-backed objections to factory-farm permit applications. It began as a {{c:hack_hours}}-hour build at a Code4Compassion hackathon and later went through the C4C pre-accelerator. A working MVP. An Indonesia permit tracker built on the Amdalnet API merged in Dec 2026. AGPL.",
+   "short": "Working MVP. Indonesia tracker merged in Dec."
+  },
+  {
+   "id": "tiger-id",
+   "zone": "animals",
+   "name": "Tiger ID",
+   "status": "done",
+   "since": "Oct 2026",
+   "size": "wide",
+   "proof": {
+    "label": "no public repo",
+    "url": ""
+   },
+   "blurb": "ATL 2026 hackathon, 25 Oct 2026, with the GW Law Animal Law Program and Three Pearls. I led one of the teams. We tied for first place with Team Horse Re-ID. The right tiger came first in {{c:tiger_top1}} test photos ({{c:tiger_photos}} photos of {{c:tiger_tigers}} tigers). Leopards: {{c:tiger_leopard}}, so a search aid only. The evidence view covers {{c:tiger_facilities}} facilities. Not live: the data partner closed access."
+  },
+  {
+   "id": "nav",
+   "zone": "animals",
+   "name": "no-animal-violence tools",
+   "status": "live",
+   "since": "2025",
+   "size": "mid",
+   "proof": {
+    "label": "eslint-plugin on npm",
+    "url": "https://www.npmjs.com/package/eslint-plugin-no-animal-violence"
+   },
+   "blurb": "An ESLint plugin and a VS Code extension that flag violent language about animals in code. I own the tests and release CI. Some plugin PRs in the Open Paws org are waiting on reviewers."
+  },
+  {
+   "id": "asia-map",
+   "zone": "animals",
+   "name": "Asia Movement Map",
+   "status": "live",
+   "since": "Oct 2026",
+   "size": "mid",
+   "proof": {
+    "label": "public edition",
+    "url": "/asia-movement-map/"
+   },
+   "blurb": "Built for Good Growth (Ella Wong, Jah Ying Chung) from sticky notes at the AVA Summit in Bangkok. This is the public edition only."
+  },
+  {
+   "id": "ava",
+   "zone": "animals",
+   "name": "AVA Summit Thailand",
+   "status": "done",
+   "since": "8-11 Oct 2026",
+   "size": "thin",
+   "proof": {
+    "label": "Open Paws",
+    "url": "https://openpaws.ai"
+   },
+   "blurb": "Bangkok. I supported the Open Paws team there. I did not run it."
+  },
+  {
+   "id": "fwi",
+   "zone": "animals",
+   "name": "Fish helpline for Telugu farmers",
+   "status": "paused",
+   "since": "2026",
+   "size": "mid",
+   "proof": {
+    "label": "Fish Welfare Initiative, no public page yet",
+    "url": ""
+   },
+   "blurb": "A research brief only. Nothing is built. Waiting on Fish Welfare Initiative."
+  },
+  {
+   "id": "guild",
+   "zone": "builds",
+   "name": "Adventurers Guild",
+   "status": "live",
+   "since": "Jul 2025",
+   "size": "wide",
+   "bench": false,
+   "proof": {
+    "label": "Adventurers-Guild repo",
+    "url": "https://github.com/LarytheLord/Adventurers-Guild"
+   },
+   "blurb": "A developer marketplace that I turned into an AI-assurance business: a free scanner (rls-open-check) and guides, plus a paid Launch Check. I am the founder. Honest numbers on 28 Nov 2026: {{c:guild_users}} users, {{c:guild_quests}} completed quests, {{c:guild_paid}} paid customers. It has no traction yet."
+  },
+  {
+   "id": "knight",
+   "zone": "builds",
+   "name": "Knight Medicare",
+   "status": "in progress",
+   "since": "2026",
+   "size": "mid",
+   "proof": {
+    "label": "knightmedicare.com",
+    "url": "https://knightmedicare.com"
+   },
+   "blurb": "Mental-health telehealth for India. I am the technical co-founder. The clinical co-founder is Dr. Moloy Ghosh (PsyD, MPH). There is a waitlist and no care sessions yet. Pre-revenue, not clinically validated."
+  },
+  {
+   "id": "civ-space",
+   "zone": "builds",
+   "name": "Civilization in Space",
+   "status": "done",
+   "since": "2025",
+   "size": "mid",
+   "proof": {
+    "label": "repo",
+    "url": "https://github.com/LarytheLord/Civilization-in-Space-Nasa-Space-App-Challenge"
+   },
+   "blurb": "NASA Space Apps Challenge 2025, regional finalist."
+  },
+  {
+   "id": "rls-build",
+   "zone": "builds",
+   "name": "rls-open-check and regwatch",
+   "status": "live",
+   "since": "2026",
+   "size": "mid",
+   "proof": {
+    "label": "rls-open-check",
+    "url": "https://github.com/LarytheLord/rls-open-check"
+   },
+   "blurb": "Two small tools that came out of the Guild work. One scans Supabase row-level security. The other tracks CERT-In advisories."
+  },
+  {
+   "id": "questguard",
+   "zone": "builds",
+   "name": "QuestGuard",
+   "status": "done",
+   "since": "2025",
+   "size": "thin",
+   "proof": {
+    "label": "repo",
+    "url": "https://github.com/LarytheLord/QuestGuard"
+   },
+   "blurb": "A hackathon build. Attestations on the Sepolia test network."
+  },
+  {
+   "id": "gemini",
+   "zone": "community",
+   "name": "Google Gemini Campus Ambassador",
+   "status": "done",
+   "since": "Aug to Dec 2025",
+   "size": "wide",
+   "proof": {
+    "label": "write-up",
+    "url": "/blog/gemini-ambassador.html"
+   },
+   "blurb": "I ran campus workshops on calling the Gemini API for the first time. Written up in the log."
+  },
+  {
+   "id": "aws",
+   "zone": "community",
+   "name": "AWS Student Builder Campus Leader",
+   "status": "done",
+   "since": "Sep 2026",
+   "size": "wide",
+   "proof": {
+    "label": "role only, no public page",
+    "url": ""
+   },
+   "blurb": "A paid six-week role for GDEC Navsari in 2026, run through an AWS partner and not by AWS directly. I list the role only. I do not publish results from it."
+  },
+  {
+   "id": "iima",
+   "zone": "community",
+   "name": "IIM Ahmedabad Ventures AI Summer Residency",
+   "status": "done",
+   "since": "2026",
+   "size": "wide",
+   "proof": {
+    "label": "CV",
+    "url": "/Abid-Khan-CV.pdf"
+   },
+   "blurb": "Selected for the 2026 residency. That is the wording on my CV and I keep to it."
+  },
+  {
+   "id": "quant",
+   "zone": "garage",
+   "name": "Pocket Quant",
+   "status": "in progress",
+   "since": "2026",
+   "size": "mid",
+   "proof": {
+    "label": "none, the repo is private",
+    "url": ""
+   },
+   "blurb": "A private trading-signal bot. It only makes signals and runs a Numerai cron three days a week. I have no returns to show, so I show none."
+  },
+  {
+   "id": "trustless",
+   "zone": "garage",
+   "name": "TrustlessID",
+   "status": "paused",
+   "since": "2025",
+   "size": "thin",
+   "proof": {
+    "label": "repo",
+    "url": "https://github.com/LarytheLord/trustless-id"
+   },
+   "blurb": "An MVP. No live site."
+  },
+  {
+   "id": "vlog",
+   "zone": "garage",
+   "name": "Bangkok Diaries",
+   "status": "in progress",
+   "since": "Oct 2026",
+   "size": "mid",
+   "proof": {
+    "label": "none yet",
+    "url": ""
+   },
+   "blurb": "A travel vlog series. Episode one is the Bangkok trip."
+  }
+ ]
+}

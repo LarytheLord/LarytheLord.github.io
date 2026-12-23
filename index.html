@@ -1,670 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="I write code for scientific computing, open source and animal advocacy. GSoC 2026 with NumFOCUS on scikit-bio, Rapid Impact Developer at Open Paws.">
-  <title>Abid Khan - Software and open source</title>
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Abid Khan">
-  <meta property="og:title" content="Abid Khan - Software and open source">
-  <meta property="og:description" content="I write code for scientific computing, open source and animal advocacy. GSoC 2026 with NumFOCUS on scikit-bio, Rapid Impact Developer at Open Paws.">
-  <meta property="og:url" content="https://abikhn.me">
-  <meta property="og:image" content="https://abikhn.me/pf.jpg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Abid Khan - Software and open source">
-  <meta name="twitter:description" content="I write code for scientific computing, open source and animal advocacy. GSoC 2026 with NumFOCUS on scikit-bio, Rapid Impact Developer at Open Paws.">
-  <meta name="twitter:image" content="https://abikhn.me/pf.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #f7f4ec;
-      --paper: #fffdf7;
-      --panel: rgba(255, 253, 247, 0.82);
-      --panel-2: #f0eadf;
-      --ink: #161a22;
-      --muted: #596273;
-      --soft: #8790a0;
-      --line: rgba(22, 26, 34, 0.1);
-      --line-strong: rgba(22, 26, 34, 0.18);
-      --blue: #2257d6;
-      --cyan: #047c9b;
-      --green: #16803d;
-      --amber: #b86500;
-      --red: #c24b4b;
-      --radius: 22px;
-      --radius-sm: 14px;
-      --shadow: 0 24px 70px rgba(44, 37, 25, 0.12);
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      min-height: 100vh;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 18% 0%, rgba(34, 87, 214, 0.14), transparent 32%),
-        radial-gradient(circle at 84% 10%, rgba(22, 128, 61, 0.11), transparent 30%),
-        linear-gradient(180deg, #fffdf7 0%, #f7f4ec 52%, #f2ede3 100%);
-      color: var(--muted);
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background-image:
-        linear-gradient(rgba(22, 26, 34, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(22, 26, 34, 0.035) 1px, transparent 1px);
-      background-size: 76px 76px;
-      mask-image: radial-gradient(circle at 50% 12%, #000, transparent 78%);
-    }
-    a { color: var(--ink); text-decoration: none; transition: 0.2s ease; }
-    a:hover { color: var(--blue); }
-    h1, h2, h3 { color: var(--ink); line-height: 1.04; letter-spacing: -0.055em; }
-    .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .container { width: min(1180px, calc(100% - 44px)); margin: 0 auto; }
-    .nav {
-      position: fixed;
-      inset: 0 0 auto;
-      z-index: 50;
-      border-bottom: 1px solid var(--line);
-      background: rgba(255, 253, 247, 0.78);
-      backdrop-filter: blur(22px);
-    }
-    .nav-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .mark { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--ink); letter-spacing: -0.04em; }
-    .mark-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 7px rgba(22, 128, 61, 0.1); }
-    .nav-links { display: flex; align-items: center; justify-content: flex-end; gap: 4px; flex-wrap: wrap; }
-    .nav-link { color: var(--muted); font: 700 0.72rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; padding: 8px 11px; border-radius: 999px; }
-    .nav-link:hover { background: rgba(34, 87, 214, 0.08); color: var(--blue); }
-    .hero { padding: 138px 0 70px; }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) 380px; gap: 34px; align-items: end; }
-    .eyebrow { color: var(--blue); font: 800 0.72rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 16px; }
-    .hero h1 { font-size: clamp(3rem, 8vw, 7.2rem); max-width: 870px; }
-    .hero h1 .serif { color: var(--amber); font-style: italic; letter-spacing: -0.025em; }
-    .lead { max-width: 760px; margin-top: 24px; color: #3f4858; font-size: clamp(1.02rem, 2vw, 1.22rem); }
-    .artifact-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    .artifact {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border: 1px solid rgba(22, 26, 34, 0.12);
-      border-radius: 999px;
-      background: rgba(255, 253, 247, 0.78);
-      box-shadow: 0 8px 24px rgba(44, 37, 25, 0.06);
-      color: #3c4557;
-      font: 700 0.72rem 'JetBrains Mono', monospace;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .artifact i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 5px rgba(34, 87, 214, 0.08); }
-    .artifact:nth-child(2) i { background: var(--green); box-shadow: 0 0 0 5px rgba(22, 128, 61, 0.08); }
-    .artifact:nth-child(3) i { background: var(--amber); box-shadow: 0 0 0 5px rgba(184, 101, 0, 0.08); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border: 1px solid var(--line-strong); border-radius: 999px; font-weight: 800; font-size: 0.86rem; }
-    .btn-primary { background: var(--ink); color: #fffdf7; border-color: var(--ink); box-shadow: 0 12px 28px rgba(22, 26, 34, 0.16); }
-    .btn-primary:hover { background: var(--blue); color: #fff; border-color: var(--blue); transform: translateY(-1px); }
-    .btn-secondary { color: var(--ink); background: rgba(255, 253, 247, 0.82); }
-    .btn-secondary:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
-    .console {
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, rgba(255, 253, 247, 0.96), rgba(248, 244, 234, 0.92));
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .console-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 15px; border-bottom: 1px solid var(--line); background: rgba(22, 26, 34, 0.035); }
-    .lights { display: flex; gap: 7px; }
-    .light { width: 9px; height: 9px; border-radius: 50%; background: var(--soft); }
-    .light:nth-child(1) { background: var(--red); } .light:nth-child(2) { background: var(--amber); } .light:nth-child(3) { background: var(--green); }
-    .console-title { color: var(--soft); font-size: 0.7rem; }
-    .console-body { padding: 18px; display: grid; gap: 12px; }
-    .log { display: grid; grid-template-columns: 94px 1fr; gap: 12px; font: 500 0.78rem 'JetBrains Mono', monospace; }
-    .log span:first-child { color: var(--soft); }
-    .log span:last-child { color: #273142; }
-    .proof-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 46px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--line); }
-    .proof { padding: 20px; background: rgba(255, 253, 247, 0.9); min-height: 132px; position: relative; }
-    .proof::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--blue), var(--green)); opacity: 0.72; }
-    .proof strong { display: block; color: var(--ink); font-size: 1.1rem; line-height: 1.1; letter-spacing: -0.04em; }
-    .proof span { display: block; margin-top: 10px; color: var(--soft); font: 700 0.68rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; }
-    .section { padding: 82px 0; border-top: 1px solid var(--line); }
-    .section-top { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 30px; margin-bottom: 34px; align-items: start; }
-    .section-no { color: var(--soft); font: 800 0.75rem 'JetBrains Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; }
-    .section-title { font-size: clamp(2.1rem, 4.4vw, 4.35rem); max-width: 900px; }
-    .section-copy { max-width: 740px; margin-top: 14px; color: var(--muted); font-size: 1rem; }
-    .theme-note {
-      display: grid;
-      grid-template-columns: 18px 1fr;
-      gap: 12px;
-      align-items: start;
-      max-width: 720px;
-      margin-top: 18px;
-      padding: 14px 16px;
-      border: 1px solid rgba(34, 87, 214, 0.14);
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(34, 87, 214, 0.055), rgba(22, 128, 61, 0.045));
-      color: #465166;
-      font-size: 0.9rem;
-    }
-    .theme-note::before { content: ''; width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 7px rgba(22, 128, 61, 0.08); }
-    .case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .case {
-      min-height: 520px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, rgba(255, 253, 247, 0.96), rgba(246, 241, 230, 0.94));
-      padding: 24px;
-      box-shadow: 0 18px 55px rgba(44, 37, 25, 0.1);
-      position: relative;
-      overflow: hidden;
-    }
-    .case::after { content: ''; position: absolute; width: 170px; height: 170px; right: -75px; top: -75px; border-radius: 50%; background: radial-gradient(circle, rgba(34, 87, 214, 0.12), transparent 66%); pointer-events: none; }
-    .case.featured { grid-column: span 2; background: radial-gradient(circle at 13% 0%, rgba(34, 87, 214, 0.12), transparent 36%), linear-gradient(180deg, rgba(255, 253, 247, 0.98), rgba(244, 238, 226, 0.96)); }
-    .case-kicker { color: var(--amber); font: 800 0.7rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.13em; margin-bottom: 16px; }
-    .case h3 { font-size: clamp(1.6rem, 3vw, 3rem); margin-bottom: 14px; }
-    .system-line { display: flex; align-items: center; gap: 8px; margin: 18px 0 0; color: var(--soft); font: 700 0.68rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; }
-    .system-line::before, .system-line::after { content: ''; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgba(22, 26, 34, 0.16)); }
-    .system-line::after { background: linear-gradient(90deg, rgba(22, 26, 34, 0.16), transparent); }
-    .case p { color: #4c5668; font-size: 0.95rem; }
-    .case-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 22px 0; background: var(--line); }
-    .case-meta div { padding: 13px 10px; background: rgba(255, 253, 247, 0.72); }
-    .case-meta strong { display: block; color: var(--ink); font-size: 0.96rem; }
-    .case-meta span { color: var(--soft); font: 700 0.62rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.07em; }
-    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
-    .tag { display: inline-flex; padding: 5px 9px; border-radius: 999px; border: 1px solid rgba(34, 87, 214, 0.13); color: #43506a; background: rgba(34, 87, 214, 0.045); font: 600 0.68rem 'JetBrains Mono', monospace; }
-    .link-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-    .link-chip { display: inline-flex; align-items: center; padding: 8px 11px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink); font-weight: 800; font-size: 0.78rem; }
-    .link-chip { background: rgba(255, 253, 247, 0.64); }
-    .link-chip:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
-    .evidence-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 16px; }
-    .panel { border: 1px solid var(--line-strong); border-radius: var(--radius); background: rgba(255, 253, 247, 0.9); padding: 24px; box-shadow: 0 16px 45px rgba(44, 37, 25, 0.08); }
-    .panel h3 { font-size: 1.35rem; margin-bottom: 14px; }
-    .metric-table { width: 100%; border-collapse: collapse; overflow: hidden; }
-    .metric-table th, .metric-table td { padding: 13px 10px; border-bottom: 1px solid var(--line); text-align: left; font-size: 0.88rem; vertical-align: top; }
-    .metric-table th { color: var(--soft); font: 800 0.66rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.09em; }
-    .metric-table td { color: #364153; }
-    .metric-table tr:last-child td { border-bottom: 0; }
-    .metric-table a { color: var(--blue); font-weight: 800; }
-    .code-card { padding: 0; overflow: hidden; }
-    .code-card pre { padding: 20px; overflow-x: auto; color: #273142; font: 500 0.78rem/1.75 'JetBrains Mono', monospace; background: linear-gradient(180deg, rgba(255, 253, 247, 0.92), rgba(241, 236, 225, 0.86)); }
-    .code-card .console-head { border-radius: 0; }
-    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .role-list, .writing-list { display: grid; gap: 12px; }
-    .role-item, .writing-item { display: grid; grid-template-columns: 1fr auto; gap: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: rgba(247, 244, 236, 0.74); }
-    .role-item h3, .writing-item h3 { font-size: 1rem; letter-spacing: -0.03em; margin-bottom: 4px; }
-    .role-item p, .writing-item p { font-size: 0.88rem; color: var(--muted); }
-    .status { color: var(--green); font: 800 0.66rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
-    .status.open { color: var(--amber); }
-    .blog-highlight {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-      gap: 16px;
-      align-items: stretch;
-    }
-    .blog-feature {
-      position: relative;
-      min-height: 460px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      border: 1px solid rgba(34, 87, 214, 0.2);
-      border-radius: calc(var(--radius) + 6px);
-      padding: 30px;
-      background:
-        radial-gradient(circle at 8% 0%, rgba(34, 87, 214, 0.16), transparent 35%),
-        radial-gradient(circle at 86% 10%, rgba(22, 128, 61, 0.12), transparent 34%),
-        linear-gradient(135deg, rgba(255, 253, 247, 0.98), rgba(244, 238, 226, 0.94));
-      box-shadow: 0 28px 80px rgba(44, 37, 25, 0.14);
-    }
-    .blog-feature::after {
-      content: '';
-      position: absolute;
-      inset: auto -80px -120px auto;
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(34, 87, 214, 0.12), transparent 66%);
-      pointer-events: none;
-    }
-    .blog-feature > * { position: relative; z-index: 1; }
-    .blog-label { color: var(--blue); font: 800 0.72rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 18px; }
-    .blog-feature h3 { font-size: clamp(2rem, 4vw, 4.2rem); max-width: 780px; margin-bottom: 18px; }
-    .blog-feature p { max-width: 700px; color: #465166; font-size: 1rem; }
-    .blog-proof-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
-    .blog-proof { padding: 7px 10px; border: 1px solid rgba(34, 87, 214, 0.13); border-radius: 999px; background: rgba(255, 253, 247, 0.7); color: #43506a; font: 700 0.68rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.07em; }
-    .blog-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-    .blog-stack { display: grid; gap: 12px; }
-    .blog-mini {
-      display: block;
-      min-height: 126px;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: rgba(255, 253, 247, 0.86);
-      box-shadow: 0 12px 35px rgba(44, 37, 25, 0.07);
-    }
-    .blog-mini:hover { border-color: rgba(34, 87, 214, 0.22); transform: translateY(-2px); color: var(--ink); }
-    .blog-mini span { display: block; color: var(--amber); font: 800 0.66rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 8px; }
-    .blog-mini h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .blog-mini p { color: var(--muted); font-size: 0.86rem; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .contact-card { border: 1px solid var(--line-strong); border-radius: var(--radius); background: rgba(255, 253, 247, 0.9); padding: 24px; box-shadow: 0 16px 45px rgba(44, 37, 25, 0.08); }
-    .contact-card h3 { font-size: 1.25rem; margin-bottom: 14px; }
-    .contact-list { display: grid; gap: 10px; }
-    .contact-row { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
-    .contact-row:last-child { border-bottom: 0; }
-    .contact-row span { color: var(--soft); font: 800 0.68rem 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; }
-    .contact-row strong { color: var(--ink); font-size: 0.9rem; }
-    .footer { padding: 38px 0 54px; border-top: 1px solid var(--line); }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; flex-wrap: wrap; }
-    .footer p { color: var(--soft); font-size: 0.86rem; }
-    .fade-in { opacity: 0; transform: translateY(18px); transition: 0.7s ease; }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
-    @media (max-width: 980px) {
-      .hero-grid, .evidence-grid, .two-col, .contact-grid { grid-template-columns: 1fr; }
-      .blog-highlight { grid-template-columns: 1fr; }
-      .proof-strip { grid-template-columns: repeat(2, 1fr); }
-      .case-grid { grid-template-columns: 1fr; }
-      .case.featured { grid-column: auto; }
-      .case { min-height: auto; }
-      .section-top { grid-template-columns: 1fr; gap: 12px; }
-      .nav-links { display: none; }
-    }
-    /* --- personal marks: stamps, docket tags, margin notes, ink underline --- */
-    .squiggle-wrap { position: relative; display: inline-block; }
-    .squiggle-wrap svg { position: absolute; left: -3%; right: -3%; bottom: -0.1em; width: 106%; height: 0.4em; overflow: visible; }
-    .squiggle-wrap svg path { stroke: var(--amber); stroke-width: 5; fill: none; stroke-linecap: round; opacity: 0.65; }
-    .stamp {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 15px;
-      border: 2px dashed var(--green);
-      border-radius: 999px;
-      color: var(--green);
-      font: 800 0.68rem 'JetBrains Mono', monospace;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      transform: rotate(-3deg);
-      mix-blend-mode: multiply;
-      background: rgba(22, 128, 61, 0.045);
-      white-space: nowrap;
-    }
-    .stamp.amber { border-color: var(--amber); color: var(--amber); background: rgba(184, 101, 0, 0.05); transform: rotate(2deg); }
-    .case-docket {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      margin-bottom: 14px;
-      border: 1px solid var(--line-strong);
-      border-radius: 6px;
-      background: repeating-linear-gradient(135deg, rgba(22, 26, 34, 0.03) 0px, rgba(22, 26, 34, 0.03) 4px, transparent 4px, transparent 9px), var(--panel-2);
-      color: var(--soft);
-      font: 800 0.64rem 'JetBrains Mono', monospace;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-    .case-docket::before { content: '\2022'; color: var(--red); }
-    .margin-note {
-      display: grid;
-      grid-template-columns: 2px 1fr;
-      gap: 14px;
-      max-width: 560px;
-      margin-top: 20px;
-      padding-left: 2px;
-    }
-    .margin-note::before { content: ''; background: repeating-linear-gradient(180deg, var(--amber) 0, var(--amber) 5px, transparent 5px, transparent 10px); border-radius: 2px; }
-    .margin-note p { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 1.12rem; color: #5a4a2e; line-height: 1.4; }
-    .clock-live { display: inline-flex; align-items: center; gap: 6px; }
-    .clock-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(22, 128, 61, 0.14); animation: pulse-dot 2s ease-in-out infinite; }
-    @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    @media (max-width: 560px) {
-      .container { width: min(100% - 28px, 1180px); }
-      .hero { padding-top: 116px; }
-      .hero h1 { font-size: 3rem; }
-      .proof-strip, .case-meta { grid-template-columns: 1fr; }
-      .log { grid-template-columns: 1fr; gap: 2px; }
-      .role-item, .writing-item { grid-template-columns: 1fr; }
-      .section { padding: 62px 0; }
-      .stamp { transform: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B2B29'/%3E%3Cpath d='M8 24 16 7l8 17' fill='none' stroke='%23F2EEE6' stroke-width='3'/%3E%3Cpath d='M11 19h10' stroke='%23F2EEE6' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<!--meta-->
+<title>Abid Khan - evals, GPU kernels and tools for animals</title>
+<meta name="description" content="Abid Khan builds evals, GPU kernels and tools for animals. Gujarat, India. Research, GSoC 2026 scikit-bio GPU work, open source, Open Paws and startups.">
+<link rel="canonical" href="https://abikhn.me/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abid Khan">
+<meta property="og:title" content="Abid Khan - evals, GPU kernels and tools for animals">
+<meta property="og:description" content="Abid Khan builds evals, GPU kernels and tools for animals. Gujarat, India. Research, GSoC 2026 scikit-bio GPU work, open source, Open Paws and startups.">
+<meta property="og:url" content="https://abikhn.me/">
+<meta property="og:image" content="https://abikhn.me/pf.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Abid Khan - evals, GPU kernels and tools for animals">
+<meta name="twitter:description" content="Abid Khan builds evals, GPU kernels and tools for animals. Gujarat, India. Research, GSoC 2026 scikit-bio GPU work, open source, Open Paws and startups.">
+<meta name="twitter:image" content="https://abikhn.me/pf.jpg">
+<!--/meta-->
 </head>
+<body class="home">
+<!--rail-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail"><div class="rail-in"><a class="name" href="/">Abid Khan</a><nav aria-label="Main"><a href="/research.html">Research</a><a href="/gpu.html">GPU</a><a href="/open-source.html">Open source</a><a href="/animals.html">Animals</a><a href="/log/">Log</a></nav></div><div class="rail-ticker mono" data-ticker>last merged: loading the ledger</div></header>
+<!--/rail-->
+<main id="main">
+<section class="top wrap">
+<h1><strong>Abid Khan.</strong> Builds evals, GPU kernels and tools for animals. Gujarat, India.</h1>
+</section>
 
-<body>
-  <nav class="nav">
-    <div class="container nav-inner">
-      <a href="#" class="mark"><span class="mark-dot"></span><span>Abid Khan</span></a>
-      <div class="nav-links">
-        <a class="nav-link" href="#case-files">Projects</a>
-        <a class="nav-link" href="#work">Work</a>
-        <a class="nav-link" href="#evidence">Open source</a>
-        <a class="nav-link" href="#github">GitHub</a>
-        <a class="nav-link" href="blog/index.html">Notes</a>
-        <a class="nav-link" href="#contact">Contact</a>
-      </div>
-    </div>
-  </nav>
+<div class="wrap">
+<div class="floor" id="floor">
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <p class="eyebrow">Software / open source</p>
-            <h1>I write code for <span class="squiggle-wrap"><span class="serif">scientific computing</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 Q 28 2, 55 11 T 108 9 T 160 12 T 198 8" /></svg></span>, open source and animal advocacy.</h1>
-            <p class="lead">I'm Abid Khan, a developer in India. I did Google Summer of Code 2026 with NumFOCUS on scikit-bio, where I wrote a Numba CPU engine and GPU kernels, and I still merge scikit-bio work. I'm a Rapid Impact Developer at Open Paws, where I build apps and tools for animal advocacy groups.</p>
-            <div class="artifact-row" aria-label="Summary">
-              <span class="artifact"><i></i>GSoC 2026, scikit-bio</span>
-              <span class="artifact"><i></i>88 merged PRs in other people's repos</span>
-            </div>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#case-files">See my projects</a>
-              <a class="btn btn-secondary" href="blog/index.html">Read my notes</a>
-              <a class="btn btn-secondary" href="mailto:abid@openpaws.ai">abid@openpaws.ai</a>
-            </div>
-          </div>
-          <aside class="console fade-in" aria-label="What I am working on">
-            <div class="console-head"><div class="lights"><span class="light"></span><span class="light"></span><span class="light"></span></div><span class="console-title mono">now.txt</span></div>
-            <div class="console-body">
-              <div class="log"><span>gsoc</span><span>2026 done, NumFOCUS / scikit-bio, mentor Igor Sfiligoi</span></div>
-              <div class="log"><span>still</span><span>merging scikit-bio GPU work</span></div>
-              <div class="log"><span>job</span><span>Open Paws, Rapid Impact Developer since Aug 2025</span></div>
-              <div class="log"><span>local time</span><span class="clock-live mono" id="ist-clock">--:--:-- IST</span></div>
-            </div>
-          </aside>
-        </div>
+<section class="pane p-research">
+<p class="plan">research desk</p>
+<h2><a href="/research.html">Research</a></h2>
+<p>I test whether AI judges keep a moral verdict when only the wording changes. Half of this work was rejected. The page says so.</p>
+<ul class="peek"><li><span class="s-done"><i class="dot"></i>done</span><span>Softer words or missing facts?</span></li><li><span class="s-rejected"><i class="dot"></i>rejected</span><span>Values laundering, v1</span></li><li><span class="s-in-progress"><i class="dot"></i>in progress</span><span>Values laundering, v2 rebuild</span></li><li><span class="s-rejected"><i class="dot"></i>rejected</span><span>SpeciesismBench</span></li><li><span class="s-paused"><i class="dot"></i>paused</span><span>UK ad rulings test (EXP-A1)</span></li><li><span class="s-done"><i class="dot"></i>done</span><span>GOAI 2026, Hangzhou</span></li></ul>
+</section>
 
-        <div class="proof-strip fade-in" aria-label="Numbers, checked 6 Dec 2026">
-          <div class="proof"><strong>GSoC 2026</strong><span>NumFOCUS / scikit-bio</span></div>
-          <div class="proof"><strong>36 merged PRs</strong><span>scikit-bio</span></div>
-          <div class="proof"><strong>88 merged PRs</strong><span>in 32 repos I do not own, scikit-bio included</span></div>
-          <div class="proof"><strong>Open Paws</strong><span>Animal advocacy tooling</span></div>
-        </div>
-      </div>
-    </section>
+<section class="pane p-bench">
+<p class="plan">on the bench now</p>
+<div class="bench-row"><article class="tag s-in-progress now" id="values-laundering-v2"><h3>Values laundering, v2 rebuild</h3><dl><dt>status</dt><dd><i class="dot"></i>in progress</dd><dt>since</dt><dd>Dec 2026</dd><dt>proof</dt><dd><a href="https://github.com/LarytheLord/values-laundering">values-laundering repo</a></dd></dl><p>Rebuilding the study with controls first.</p></article><article class="tag s-paused" id="exp-a1"><h3>UK ad rulings test (EXP-A1)</h3><dl><dt>status</dt><dd><i class="dot"></i>paused</dd><dt>since</dt><dd>Dec 2026</dd><dt>proof</dt><dd>private notes, no public repo</dd></dl><p>One judge family. Not replicated.</p></article><article class="tag s-accepted" id="mitacs"><h3>Mitacs Globalink at Dalhousie</h3><dl><dt>status</dt><dd><i class="dot"></i>accepted</dd><dt>since</dt><dd>Dec 2026</dd><dt>proof</dt><dd><a href="https://www.mitacs.ca/our-programs/globalink-research-internship-students/">Mitacs Globalink</a></dd></dl><p>May to Jul 2027. Award letter still to come.</p></article><article class="tag s-in-progress" id="after-gsoc"><h3>After GSoC: scikit-bio GPU work</h3><dl><dt>status</dt><dd><i class="dot"></i>in progress</dd><dt>since</dt><dd>Dec 2026</dd><dt>proof</dt><dd><a href="https://github.com/scikit-bio/scikit-bio/pulls?q=is:pr+author:LarytheLord+is:merged">recent merged PRs</a></dd></dl><p>GPU test coverage and small-matrix kernels.</p></article><article class="tag s-in-progress" id="open-permit"><h3>Open Permit</h3><dl><dt>status</dt><dd><i class="dot"></i>in progress</dd><dt>since</dt><dd>2025</dd><dt>proof</dt><dd><a href="https://github.com/LarytheLord/open-permit">open-permit repo</a></dd></dl><p>Working MVP. Indonesia tracker merged in Dec.</p></article></div>
+</section>
 
-    <section class="section" id="case-files">
-      <div class="container">
-        <div class="section-top">
-          <p class="section-no">01 / Projects</p>
-          <div>
-            <h2 class="section-title">What I've built.</h2>
-            <p class="section-copy">Four projects, each with a link.</p>
-          </div>
-        </div>
-        <div class="case-grid">
-          <article class="case featured fade-in">
-            <div>
-              <span class="case-docket">Project 01 / 04</span>
-              <p class="case-kicker">Scientific Python, GSoC 2026</p>
-              <h3>Numba and GPU kernels for scikit-bio</h3>
-              <div class="system-line">Numba CPU engine, then CUDA and ROCm kernels</div>
-              <p>I replaced performance-critical Cython code in scikit-bio with Numba, then wrote GPU kernels for it. Merged work includes the permdisp GPU kernel (#2597), a faster permdisp kernel (#2649), numba-cuda-mlir for the NVIDIA kernels (#2622), a faster condensed Mantel kernel (#2706) and a fix for condensed device matrices in PERMANOVA and Mantel (#2664). XERJ Corpus Hub selected my permdisp GPU kernel.</p>
-              <div class="case-meta"><div><strong>36</strong><span>Merged PRs in scikit-bio</span></div><div><strong>Numba</strong><span>CPU engine</span></div><div><strong>CUDA + ROCm</strong><span>GPU kernels</span></div></div>
-              <div class="tag-row"><span class="tag">Numba</span><span class="tag">CUDA</span><span class="tag">ROCm</span><span class="tag">Array API</span><span class="tag">Bioinformatics</span></div>
-            </div>
-            <div class="link-row"><a class="link-chip" href="blog/gsoc-scikit-bio-numba.html#milestones">GSoC notes</a><a class="link-chip" href="https://github.com/scikit-bio/scikit-bio/pull/2597" target="_blank" rel="noreferrer">PR #2597</a><a class="link-chip" href="https://hub.xerj.org/contributors/LarytheLord" target="_blank" rel="noreferrer">XERJ Corpus Hub</a><a class="link-chip" href="https://github.com/scikit-bio/scikit-bio" target="_blank" rel="noreferrer">scikit-bio</a></div>
-          </article>
+<section class="pane p-note">
+<p class="plan">what I am trying to figure out</p>
+<!-- DRAFT: Abid rewrites this paragraph in his own words before launch. -->
+<p>When can an AI judge be talked out of what it saw? Companies and regulators write statements that sound fine and leave facts out. I want to know if judges catch that. Then I want to use what I learn to build tools for people who work for animals.</p>
+<!-- SLOT note: his handwriting, scanned to SVG, goes here. Do not fill with stock or generated images. -->
+<div class="slot" role="note">margin note goes here</div>
+</section>
 
-          <article class="case fade-in">
-            <div>
-              <span class="case-docket">Project 02 / 04</span>
-              <p class="case-kicker">Launch checks for AI-built apps</p>
-              <h3>Guild</h3>
-              <div class="system-line">Read the app, list what is open, say what to fix first</div>
-              <p>Guild: I read AI-built apps and tell the builder what is open and what to fix first. I also built <a href="https://github.com/LarytheLord/rls-open-check" target="_blank" rel="noreferrer">rls-open-check</a>, which finds Supabase RLS holes in SQL migrations. Guild started as Adventurers Guild, a quest-based dev platform; I ran it as a GirlScript Summer of Code 2025 project with 39 contributors.</p>
-              <div class="tag-row"><span class="tag">Supabase RLS</span><span class="tag">Security review</span><span class="tag">Next.js</span><span class="tag">Python</span></div>
-            </div>
-            <div class="link-row"><a class="link-chip" href="https://guilds.work" target="_blank" rel="noreferrer">guilds.work</a><a class="link-chip" href="https://github.com/LarytheLord/rls-open-check" target="_blank" rel="noreferrer">rls-open-check</a><a class="link-chip" href="https://github.com/LarytheLord/Adventurers-Guild" target="_blank" rel="noreferrer">GitHub</a></div>
-          </article>
+<section class="pane p-gpu">
+<p class="plan">gpu bench</p>
+<h2><a href="/gpu.html">GPU and HPC</a></h2>
+<p>Numba kernels for scikit-bio. GSoC 2026 is done. The GPU work goes on.</p>
+<ul class="peek"><li><span class="s-done"><i class="dot"></i>done</span><span>GSoC 2026, scikit-bio</span></li><li><span class="s-done"><i class="dot"></i>done</span><span>PERMANOVA in Numba</span></li><li><span class="s-done"><i class="dot"></i>done</span><span>PERMANOVA and Mantel on the GPU</span></li><li><span class="s-done"><i class="dot"></i>done</span><span>PERMDISP GPU kernel</span></li></ul>
+</section>
 
-          <article class="case fade-in">
-            <div>
-              <span class="case-docket">Project 03 / 04</span>
-              <p class="case-kicker">Civic AI</p>
-              <h3>Open Permit</h3>
-              <div class="system-line">Permit, legal context, objection</div>
-              <p>A tool that drafts legal objections to factory farm and planning permit proposals. It started at Code 4 Compassion.</p>
-              <div class="case-meta"><div><strong>Live</strong><span>Status</span></div><div><strong>Open</strong><span>Source code</span></div><div><strong>AI</strong><span>Drafts the objection</span></div></div>
-              <div class="tag-row"><span class="tag">AI/NLP</span><span class="tag">Civic Tech</span><span class="tag">Legal Workflows</span></div>
-            </div>
-            <div class="link-row"><a class="link-chip" href="https://openpermit.vercel.app" target="_blank" rel="noreferrer">Live</a><a class="link-chip" href="https://github.com/LarytheLord/open-permit" target="_blank" rel="noreferrer">GitHub</a></div>
-          </article>
+<section class="pane p-animals">
+<p class="plan">animal work</p>
+<h2><a href="/animals.html">Animals</a></h2>
+<p>Open Paws, Open Permit, Tiger ID and language tools for code.</p>
+<ul class="peek"><li><span class="s-in-progress"><i class="dot"></i>in progress</span><span>Open Paws</span></li><li><span class="s-paused"><i class="dot"></i>paused</span><span>Asia for Animals chatbot</span></li><li><span class="s-in-progress"><i class="dot"></i>in progress</span><span>Open Permit</span></li><li><span class="s-done"><i class="dot"></i>done</span><span>Tiger ID</span></li></ul>
+</section>
 
-          <article class="case fade-in">
-            <div>
-              <span class="case-docket">Project 04 / 04</span>
-              <p class="case-kicker">Healthcare AI</p>
-              <h3>Knight Medicare</h3>
-              <div class="system-line">Clinical data, safety, backend</div>
-              <p>Clinical AI for diagnosis support and patient data management. I'm the CTO and co-founder. I work on the backend and its security.</p>
-              <div class="case-meta"><div><strong>CTO</strong><span>My role</span></div><div><strong>Backend</strong><span>What I work on</span></div><div><strong>Security</strong><span>What I work on</span></div></div>
-              <div class="tag-row"><span class="tag">Full-stack</span><span class="tag">Security</span><span class="tag">Backend</span><span class="tag">Healthcare</span></div>
-            </div>
-            <div class="link-row"><a class="link-chip" href="blog/knight-medicare.html">Write-up</a></div>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="pane p-os">
+<p class="plan">open source shelf</p>
+<h2><a href="/open-source.html">Open source</a></h2>
+<p><span class="n" data-claim="prs_merged">72</span> merged PRs in <span class="n" data-claim="prs_repos">27</span> repos I do not own, as of 21 Dec 2026. <span class="n" data-claim="prs_skbio">37</span> are in scikit-bio.</p>
+<ul class="peek"><li><span class="s-live"><i class="dot"></i>live</span><span>The count</span></li><li><span class="s-done"><i class="dot"></i>done</span><span>Bug fixes that merged</span></li><li><span class="s-paused"><i class="dot"></i>paused</span><span>pandas, NumPy, scikit-learn</span></li></ul>
+</section>
 
-    <section class="section" id="work">
-      <div class="container">
-        <div class="section-top">
-          <p class="section-no">02 / Work</p>
-          <div>
-            <h2 class="section-title">What I've shipped.</h2>
-            <p class="section-copy">I've been a part-time, remote Rapid Impact Developer at Open Paws since August 2025. I build for advocacy groups. Beyond that, a hackathon, a hub listing and a few community roles.</p>
-          </div>
-        </div>
-        <div class="two-col">
-          <article class="panel fade-in">
-            <h3>Shipped at Open Paws</h3>
-            <div class="role-list">
-              <div class="role-item"><div><h3>Mobile app</h3><p>iOS and Android app for an activist network.</p></div><span class="status">Shipped</span></div>
-              <div class="role-item"><div><h3>Advocacy resources chatbot</h3><p>A RAG chatbot over advocacy resources for Asia.</p></div><a class="status" href="https://afachatbot.vercel.app" target="_blank" rel="noreferrer">Live</a></div>
-              <div class="role-item"><div><h3>Menu-audit tool</h3><p>Reads a menu PDF, sorts dishes by plant-based or not, and writes a short report.</p></div><span class="status">In production</span></div>
-              <div class="role-item"><div><h3>Asia movement map</h3><p>A map of animal advocacy groups across Asia.</p></div><a class="status" href="https://asia-movement-map.vercel.app" target="_blank" rel="noreferrer">Live</a></div>
-              <div class="role-item"><div><h3>Sourcing platform</h3><p>A platform for a materials nonprofit.</p></div><span class="status">Shipped</span></div>
-              <div class="role-item"><div><h3>Violent-language lint rules</h3><p>ESLint, Vale and reviewdog plugins that flag violent language in code and docs. Merged PRs are listed below.</p></div><span class="status">Merged</span></div>
-            </div>
-          </article>
-          <article class="panel fade-in">
-            <h3>Other work</h3>
-            <div class="role-list">
-              <div class="role-item"><div><h3>IIMA Ventures AI Summer Residency 2026</h3><p>43 selected from 32,000+ applicants. Five weeks on the IIMA campus, May to June 2026, building Guild.</p></div><span class="status">2026</span></div>
-              <div class="role-item"><div><h3>NASA Space Apps 2025</h3><p>Regional finalist with Civilization in Space.</p></div><a class="status" href="https://github.com/LarytheLord/Civilization-in-Space-Nasa-Space-App-Challenge" target="_blank" rel="noreferrer">Repo</a></div>
-              <div class="role-item"><div><h3>ATL 2026 hackathon</h3><p>I led Team 1, which built an individual ID tool for tigers and leopards.</p></div><span class="status">Led</span></div>
-              <div class="role-item"><div><h3>XERJ Corpus Hub</h3><p>The hub selected my permdisp GPU kernel from scikit-bio.</p></div><a class="status" href="https://hub.xerj.org/contributors/LarytheLord" target="_blank" rel="noreferrer">Listed</a></div>
-              <div class="role-item"><div><h3>GirlScript Summer of Code 2025</h3><p>Project admin for Adventurers Guild.</p></div><span class="status">2025</span></div>
-              <div class="role-item"><div><h3>Google Gemini Campus Ambassador</h3><p>Gemini and AI events on campus, August to December 2025.</p></div><span class="status">2025</span></div>
-              <div class="role-item"><div><h3>AWS Student Builder Campus Leader</h3><p>September to October 2026.</p></div><span class="status">2026</span></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="pane p-builds">
+<p class="plan">builds</p>
+<h2><a href="/builds.html">Builds</a></h2>
+<p>Adventurers Guild and Knight Medicare, with the honest numbers.</p>
+<ul class="peek"><li><span class="s-live"><i class="dot"></i>live</span><span>Adventurers Guild</span></li><li><span class="s-in-progress"><i class="dot"></i>in progress</span><span>Knight Medicare</span></li><li><span class="s-done"><i class="dot"></i>done</span><span>Civilization in Space</span></li></ul>
+</section>
 
-    <section class="section" id="evidence">
-      <div class="container">
-        <div class="section-top">
-          <p class="section-no">03 / Open source</p>
-          <div>
-            <h2 class="section-title">Merged PRs in other people's repos.</h2>
-            <p class="section-copy">I have 88 merged PRs across 32 repos (checked 6 Dec 2026, not counting Open Paws), 36 of them in scikit-bio. These are the ones I'd point to.</p>
-          </div>
-        </div>
-        <div class="evidence-grid">
-          <article class="panel fade-in">
-            <h3>Selected merged PRs</h3>
-            <table class="metric-table">
-              <thead><tr><th>Repo</th><th>PR</th><th>What it does</th></tr></thead>
-              <tbody>
-                <tr><td>scikit-bio</td><td><a href="https://github.com/scikit-bio/scikit-bio/pull/2597" target="_blank" rel="noreferrer">#2597</a></td><td>Numba GPU kernel for permdisp</td></tr>
-                <tr><td>scikit-bio</td><td><a href="https://github.com/scikit-bio/scikit-bio/pull/2649" target="_blank" rel="noreferrer">#2649</a></td><td>permdisp GPU kernel reads only each group's samples</td></tr>
-                <tr><td>scikit-bio</td><td><a href="https://github.com/scikit-bio/scikit-bio/pull/2622" target="_blank" rel="noreferrer">#2622</a></td><td>Prefer numba-cuda-mlir for the NVIDIA GPU kernels</td></tr>
-                <tr><td>scikit-bio</td><td><a href="https://github.com/scikit-bio/scikit-bio/pull/2706" target="_blank" rel="noreferrer">#2706</a></td><td>Faster condensed Mantel kernel</td></tr>
-                <tr><td>scikit-bio</td><td><a href="https://github.com/scikit-bio/scikit-bio/pull/2664" target="_blank" rel="noreferrer">#2664</a></td><td>Fix condensed device matrices in PERMANOVA and Mantel</td></tr>
-                <tr><td>kubernetes</td><td><a href="https://github.com/kubernetes/kubernetes/pull/137283" target="_blank" rel="noreferrer">#137283</a></td><td>Docs: env var key rules for env-from fields</td></tr>
-                <tr><td>helm</td><td><a href="https://github.com/helm/helm/pull/31907" target="_blank" rel="noreferrer">#31907</a></td><td>Make the User-Agent REST config test hermetic</td></tr>
-                <tr><td>docling</td><td><a href="https://github.com/docling-project/docling/pull/3134" target="_blank" rel="noreferrer">#3134</a></td><td>Release image backend resources after frame extraction</td></tr>
-                <tr><td>daytona</td><td><a href="https://github.com/daytonaio/daytona/pull/4107" target="_blank" rel="noreferrer">#4107</a></td><td>Stop sync session commands from hanging on stdin</td></tr>
-              </tbody>
-            </table>
-          </article>
-          <article class="console code-card fade-in">
-            <div class="console-head"><div class="lights"><span class="light"></span><span class="light"></span><span class="light"></span></div><span class="console-title mono">open-paws.merged</span></div>
-            <pre>Open Paws, merged PRs
+<section class="pane p-community">
+<p class="plan">community</p>
+<h2><a href="/community.html">Community</a></h2>
+<p>Gemini, AWS and IIM Ahmedabad roles. Roles only, no invented results.</p>
+<ul class="peek"><li><span class="s-done"><i class="dot"></i>done</span><span>Google Gemini Campus Ambassador</span></li><li><span class="s-done"><i class="dot"></i>done</span><span>AWS Student Builder Campus Leader</span></li><li><span class="s-done"><i class="dot"></i>done</span><span>IIM Ahmedabad Ventures AI Summer Residency</span></li></ul>
+</section>
 
-<a href="https://github.com/Open-Paws/eslint-plugin-no-animal-violence/pull/39" target="_blank" rel="noreferrer">eslint-plugin-no-animal-violence #39</a>
-<a href="https://github.com/Open-Paws/eslint-plugin-no-animal-violence/pull/38" target="_blank" rel="noreferrer">eslint-plugin-no-animal-violence #38</a>
-<a href="https://github.com/Open-Paws/no-animal-violence/pull/71" target="_blank" rel="noreferrer">no-animal-violence #71</a>
-<a href="https://github.com/Open-Paws/vale-no-animal-violence/pull/7" target="_blank" rel="noreferrer">vale-no-animal-violence #7</a>
-<a href="https://github.com/Open-Paws/reviewdog-no-animal-violence/pull/3" target="_blank" rel="noreferrer">reviewdog-no-animal-violence #3</a>
-<a href="https://github.com/Open-Paws/c4c-campus-website/pull/130" target="_blank" rel="noreferrer">c4c-campus-website #130</a>
-<a href="https://github.com/Open-Paws/c4c-campus-website/pull/162" target="_blank" rel="noreferrer">c4c-campus-website #162</a>
-<a href="https://github.com/Open-Paws/documentation/pull/7" target="_blank" rel="noreferrer">documentation #7</a></pre>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="pane p-garage">
+<p class="plan">garage, behind glass</p>
+<h2><a href="/garage.html">Garage</a></h2>
+<p>Side builds, hackathons, a trading bot, a vlog.</p>
+<ul class="peek"><li><span class="s-in-progress"><i class="dot"></i>in progress</span><span>Pocket Quant</span></li><li><span class="s-paused"><i class="dot"></i>paused</span><span>TrustlessID</span></li><li><span class="s-in-progress"><i class="dot"></i>in progress</span><span>Bangkok Diaries</span></li></ul>
+</section>
 
-    <section class="section" id="github">
-      <div class="container">
-        <div class="section-top">
-          <p class="section-no">04 / GitHub</p>
-          <div>
-            <h2 class="section-title">Recent work.</h2>
-            <p class="section-copy">Merged recently, in scikit-bio, in my own repos and at Open Paws.</p>
-          </div>
-        </div>
-        <div class="two-col" style="grid-template-columns: 1fr;">
-          <article class="panel fade-in">
-            <h3>Recent merged PRs</h3>
-            <div class="role-list">
-              <div class="role-item"><div><h3>scikit-bio #2706</h3><p>Condensed Mantel kernel reads rows of x from a dense panel.</p></div><a class="status" href="https://github.com/scikit-bio/scikit-bio/pull/2706" target="_blank" rel="noreferrer">Merged</a></div>
-              <div class="role-item"><div><h3>scikit-bio #2664</h3><p>Expand condensed device matrices in PERMANOVA and Mantel.</p></div><a class="status" href="https://github.com/scikit-bio/scikit-bio/pull/2664" target="_blank" rel="noreferrer">Merged</a></div>
-              <div class="role-item"><div><h3>rls-open-check #21</h3><p>R12 fix in my checker for Supabase row-level security.</p></div><a class="status" href="https://github.com/LarytheLord/rls-open-check/pull/21" target="_blank" rel="noreferrer">Merged</a></div>
-              <div class="role-item"><div><h3>regwatch #1</h3><p>Fail loudly on CERT-In error pages in my advisory register tool.</p></div><a class="status" href="https://github.com/LarytheLord/regwatch/pull/1" target="_blank" rel="noreferrer">Merged</a></div>
-              <div class="role-item"><div><h3>Adventurers Guild #516</h3><p>Send HTTP security headers, CSP in report-only mode.</p></div><a class="status" href="https://github.com/LarytheLord/Adventurers-Guild/pull/516" target="_blank" rel="noreferrer">Merged</a></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="pane p-log">
+<p class="plan">ledger and log</p>
+<div class="log-grid">
+<div>
+<h2>Merged lately</h2>
+<div data-ledger="8"><p class="ledger-note">The ledger fills from data/ledger.json. It needs JavaScript.</p></div>
+</div>
+<div>
+<h2><a href="/log/">Log</a></h2>
+<p>Notebook pages, newest first. The GSoC milestone posts come first.</p>
+<p><a href="/blog/gsoc-milestone-5-permdisp-gpu-condensed.html">PERMDISP on the GPU, and faster condensed matrices</a></p>
+<p><a href="/blog/gsoc-scikit-bio-numba.html">GSoC 2026: the hub for all milestones</a></p>
+<!-- SLOT photo: his own photo goes here. Do not fill with stock or generated images. -->
+<div class="slot photo" role="note">my photo goes here, with a mono caption: date and place</div>
+</div>
+</div>
+</section>
 
-    <section class="section" id="writing">
-      <div class="container">
-        <div class="section-top">
-          <p class="section-no">05 / Writing</p>
-          <div>
-            <h2 class="section-title">Notes.</h2>
-            <p class="section-copy">Longer write-ups of the projects above.</p>
-          </div>
-        </div>
-        <div class="blog-highlight">
-          <article class="blog-feature fade-in">
-            <div>
-              <p class="blog-label">Start here</p>
-              <h3>GSoC 2026 with scikit-bio</h3>
-              <p>Why I proposed the project, and what I shipped month by month: the Numba CPU port, GPU-capable distance matrices, and the first GPU support for PERMANOVA and Mantel.</p>
-              <div class="blog-proof-row">
-                <span class="blog-proof">Numba CPU engine</span>
-                <span class="blog-proof">GPU kernels</span>
-                <span class="blog-proof">Array API</span>
-              </div>
-            </div>
-            <div class="blog-cta-row">
-              <a class="btn btn-primary" href="blog/gsoc-scikit-bio-numba.html#milestones">Read the GSoC notes</a>
-              <a class="btn btn-secondary" href="blog/gsoc-skbio-permanova-mantel-gpu.html">PERMANOVA and Mantel on GPU</a>
-            </div>
-          </article>
-          <div class="blog-stack">
-            <a class="blog-mini fade-in" href="blog/gsoc-scikit-bio-numba.html"><span>GSoC 2026</span><h3>The GSoC hub</h3><p>Project background and links to every milestone.</p></a>
-            <a class="blog-mini fade-in" href="blog/oss-contributions.html"><span>Open Source</span><h3>Selected open source PRs</h3><p>Merged work in scientific Python, sustainability tools and Open Paws repos.</p></a>
-            <a class="blog-mini fade-in" href="blog/recent-github-work.html"><span>GitHub</span><h3>Recent GitHub work</h3><p>Recent public PRs.</p></a>
-            <a class="blog-mini fade-in" href="blog/adventurers-guild.html"><span>Project</span><h3>Adventurers Guild</h3><p>How the quest and rank system works.</p></a>
-            <a class="blog-mini fade-in" href="blog/index.html"><span>Archive</span><h3>All posts</h3><p>Project write-ups and technical notes.</p></a>
-          </div>
-        </div>
-      </div>
-    </section>
+</div>
+</div>
 
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="section-top">
-          <p class="section-no">06 / Contact</p>
-          <div>
-            <h2 class="section-title">Contact.</h2>
-            <p class="section-copy">Email is best. I like scientific Python, open source, animal advocacy tools and healthcare AI. If it is about code, send a link to the PR or a way to reproduce it.</p>
-          </div>
-        </div>
-        <div class="contact-grid">
-          <article class="contact-card fade-in">
-            <h3>About me</h3>
-            <div class="contact-list">
-              <div class="contact-row"><div><span>Name</span><strong>Abid Khan / Abi</strong></div></div>
-              <div class="contact-row"><div><span>Education</span><strong>Computer Engineering, GTU - GIDC Navsari</strong></div></div>
-              <div class="contact-row"><div><span>Location</span><strong>India, UTC+5:30</strong></div></div>
-            </div>
-          </article>
-          <article class="contact-card fade-in">
-            <h3>Links</h3>
-            <div class="contact-list">
-              <div class="contact-row"><div><span>Email</span><strong>abid@openpaws.ai</strong></div><a class="link-chip" href="mailto:abid@openpaws.ai">Email</a></div>
-              <div class="contact-row"><div><span>GitHub</span><strong>github.com/LarytheLord</strong></div><a class="link-chip" href="https://github.com/LarytheLord" target="_blank" rel="noreferrer">Open</a></div>
-              <div class="contact-row"><div><span>LinkedIn</span><strong>linkedin.com/in/abikhn</strong></div><a class="link-chip" href="https://linkedin.com/in/abikhn" target="_blank" rel="noreferrer">Open</a></div>
-              <div class="contact-row"><div><span>X</span><strong>x.com/larysonlawliet</strong></div><a class="link-chip" href="https://x.com/larysonlawliet" target="_blank" rel="noreferrer">Open</a></div>
-              <div class="contact-row"><div><span>Kaggle</span><strong>kaggle.com/larythelord</strong></div><a class="link-chip" href="https://www.kaggle.com/larythelord" target="_blank" rel="noreferrer">Open</a></div>
-              <div class="contact-row"><div><span>Instagram</span><strong>@aulterabid</strong></div><a class="link-chip" href="https://instagram.com/aulterabid" target="_blank" rel="noreferrer">Open</a></div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p class="mono">Abid Khan. Software and open source.</p>
-      <div class="link-row"><a class="link-chip" href="https://github.com/LarytheLord" target="_blank" rel="noreferrer">GitHub</a><a class="link-chip" href="blog/index.html">Blog</a><a class="link-chip" href="Abid-Khan-CV.pdf" download="Abid-Khan-CV.pdf">Resume</a></div>
-    </div>
-  </footer>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' });
-      document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
-
-      const clockEl = document.getElementById('ist-clock');
-      if (clockEl) {
-        const tick = () => {
-          const parts = new Intl.DateTimeFormat('en-GB', {
-            timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-          }).format(new Date());
-          clockEl.textContent = parts + ' IST';
-        };
-        tick();
-        setInterval(tick, 1000);
-      }
-    });
-  </script>
+</main>
+<!--foot-->
+<footer class="foot"><div class="wrap"><nav aria-label="Elsewhere"><a href="/Abid-Khan-CV.pdf">CV</a><a href="https://github.com/LarytheLord">GitHub</a><a href="https://linkedin.com/in/abikhn">LinkedIn</a><a href="https://x.com/larysonlawliet">X</a><a class="mail" href="/Abid-Khan-CV.pdf" data-u="llawlietbagsum" data-d="gmail.com">Email</a></nav><nav aria-label="More rooms"><a href="/builds.html">Builds</a><a href="/community.html">Community</a><a href="/garage.html">Garage</a></nav><p class="sp">Counts and dates on this site were checked on 21 Dec 2026. Every number has a source in data/claims.json.</p></div></footer>
+<script src="/js/site.js" defer></script>
+<!--/foot-->
 </body>
-
 </html>

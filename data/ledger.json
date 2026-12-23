@@ -1,0 +1,76 @@
+{
+  "generated": "2026-12-21",
+  "query": "gh search prs --author LarytheLord --merged, excluding own, Open-Paws, rebl-network and hackathon team repos",
+  "items": [
+    {
+      "repo": "scikit-bio/scikit-bio",
+      "number": 2747,
+      "title": "PERF: Run small distance matrix kernels without OpenMP threads",
+      "url": "https://github.com/scikit-bio/scikit-bio/pull/2747",
+      "merged": "2026-12-12"
+    },
+    {
+      "repo": "scikit-bio/scikit-bio",
+      "number": 2706,
+      "title": "PERF: read rows of x from a dense panel in the condensed Mantel kernel",
+      "url": "https://github.com/scikit-bio/scikit-bio/pull/2706",
+      "merged": "2026-12-03"
+    },
+    {
+      "repo": "scikit-bio/scikit-bio",
+      "number": 2688,
+      "title": "TEST: cover permdisp, mean_and_std and gradient gaps",
+      "url": "https://github.com/scikit-bio/scikit-bio/pull/2688",
+      "merged": "2026-11-30"
+    },
+    {
+      "repo": "scikit-bio/scikit-bio",
+      "number": 2671,
+      "title": "PERF: center a condensed input in place in pcoa",
+      "url": "https://github.com/scikit-bio/scikit-bio/pull/2671",
+      "merged": "2026-11-22"
+    },
+    {
+      "repo": "scikit-bio/scikit-bio",
+      "number": 2682,
+      "title": "MAINT: give the ROCm GPU job a fresh conda each run",
+      "url": "https://github.com/scikit-bio/scikit-bio/pull/2682",
+      "merged": "2026-11-22"
+    },
+    {
+      "repo": "scikit-bio/scikit-bio",
+      "number": 2664,
+      "title": "BUG: expand condensed device matrices in permanova and mantel",
+      "url": "https://github.com/scikit-bio/scikit-bio/pull/2664",
+      "merged": "2026-11-13"
+    },
+    {
+      "repo": "scikit-bio/scikit-bio",
+      "number": 2649,
+      "title": "PERF: read only each group's samples in the permdisp GPU kernel",
+      "url": "https://github.com/scikit-bio/scikit-bio/pull/2649",
+      "merged": "2026-10-28"
+    },
+    {
+      "repo": "scikit-bio/scikit-bio",
+      "number": 2597,
+      "title": "ENH: add a Numba GPU kernel for permdisp",
+      "url": "https://github.com/scikit-bio/scikit-bio/pull/2597",
+      "merged": "2026-10-17"
+    },
+    {
+      "repo": "scikit-bio/scikit-bio",
+      "number": 2622,
+      "title": "ENH: prefer numba-cuda-mlir for the NVIDIA GPU kernels",
+      "url": "https://github.com/scikit-bio/scikit-bio/pull/2622",
+      "merged": "2026-10-04"
+    },
+    {
+      "repo": "scikit-bio/scikit-bio",
+      "number": 2603,
+      "title": "MAINT: shorten six test names in test_config",
+      "url": "https://github.com/scikit-bio/scikit-bio/pull/2603",
+      "merged": "2026-09-28"
+    }
+  ]
+}
