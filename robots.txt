@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /card.html
+Disallow: /qr.html
+
+Sitemap: https://abikhn.me/sitemap.xml

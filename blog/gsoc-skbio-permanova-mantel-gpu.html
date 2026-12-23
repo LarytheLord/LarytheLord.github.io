@@ -1,38 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GSoC 2026: GPU Support Lands for PERMANOVA and Mantel — scikit-bio</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/post.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B2B29'/%3E%3Cpath d='M8 24 16 7l8 17' fill='none' stroke='%23F2EEE6' stroke-width='3'/%3E%3Cpath d='M11 19h10' stroke='%23F2EEE6' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<!--meta-->
+<title>GSoC 2026: GPU Support Lands for PERMANOVA and Mantel  -  scikit-bio</title>
+<meta name="description" content="Follow-up to the GPU-capable DistanceMatrix work: PERMANOVA and Mantel now dispatch on where the distance matrix actually lives, computing through the Array API when the data is GPU-resident, with...">
+<link rel="canonical" href="https://abikhn.me/blog/gsoc-skbio-permanova-mantel-gpu.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abid Khan">
+<meta property="og:title" content="GSoC 2026: GPU Support Lands for PERMANOVA and Mantel  -  scikit-bio">
+<meta property="og:description" content="Follow-up to the GPU-capable DistanceMatrix work: PERMANOVA and Mantel now dispatch on where the distance matrix actually lives, computing through the Array API when the data is GPU-resident, with...">
+<meta property="og:url" content="https://abikhn.me/blog/gsoc-skbio-permanova-mantel-gpu.html">
+<meta property="og:image" content="https://abikhn.me/pf.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GSoC 2026: GPU Support Lands for PERMANOVA and Mantel  -  scikit-bio">
+<meta name="twitter:description" content="Follow-up to the GPU-capable DistanceMatrix work: PERMANOVA and Mantel now dispatch on where the distance matrix actually lives, computing through the Array API when the data is GPU-resident, with...">
+<meta name="twitter:image" content="https://abikhn.me/pf.jpg">
+<!--/meta-->
 </head>
-<body>
+<body class="notebook">
 
-<header>
-  <nav>
-    <div class="nav-container">
-      <h1><a href="../index.html">Abid Khan</a></h1>
-      <a href="index.html" class="nav-back">← All Posts</a>
-    </div>
-  </nav>
-</header>
+<!--rail-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail"><div class="rail-in"><a class="name" href="/">Abid Khan</a><nav aria-label="Main"><a href="/research.html">Research</a><a href="/gpu.html">GPU</a><a href="/open-source.html">Open source</a><a href="/animals.html">Animals</a><a href="/log/" aria-current=page>Log</a></nav></div><div class="rail-ticker mono" data-ticker>last merged: loading the ledger</div></header>
+<!--/rail-->
 
-<main>
+<main id="main">
   <section class="post-hero">
     <div class="post-hero-inner">
-      <span class="post-eyebrow">GSoC 2026 · Milestone 4 of 4 · scikit-bio</span>
+      <span class="post-eyebrow">GSoC 2026 &#183; Milestone 4 of 4 &#183; scikit-bio</span>
       <h1>GPU Support Lands for PERMANOVA and Mantel</h1>
       <p class="post-hero-lead">Follow-up to the GPU-capable DistanceMatrix work: PERMANOVA and Mantel now dispatch on where the distance matrix actually lives, computing through the Array API when the data is GPU-resident, with the exact same statistical semantics as the NumPy path.</p>
       <div class="post-meta-row">
-        <span class="badge green">PR #2503 opened</span>
+        <span class="badge green">PR #2503 merged</span>
         <span class="badge blue">Array API</span>
         <span class="badge amber">AMD Instinct MI210</span>
         <span class="badge purple">Development branch</span>
       </div>
       <div class="post-hero-links">
-        <a href="gsoc-scikit-bio-numba.html#milestones" class="btn-primary">← GSoC hub</a>
-        <a href="https://github.com/scikit-bio/scikit-bio/pull/2503" target="_blank" class="btn-ghost">PR #2503 ↗</a>
+        <a href="/blog/gsoc-scikit-bio-numba.html#milestones" class="btn-primary">&#8592; GSoC hub</a>
+        <a href="https://github.com/scikit-bio/scikit-bio/pull/2503" target="_blank" class="btn-ghost">PR #2503 &#8599;</a>
       </div>
     </div>
   </section>
@@ -63,7 +75,7 @@
       <section id="status">
         <span class="section-label">Progress</span>
         <h2>Where things stand</h2>
-        <p>The <a href="gsoc-skbio-gpu-array-api.html">previous update</a> covered making <code>DistanceMatrix</code> itself able to hold a GPU-resident buffer. That's the foundation; it doesn't do anything on its own unless the functions that consume a distance matrix know what to do with one. This update covers the first two: <strong>PERMANOVA</strong> and <strong>Mantel</strong>, opened as <a href="https://github.com/scikit-bio/scikit-bio/pull/2503" target="_blank">PR #2503</a> against the project's development branch.</p>
+        <p>The <a href="/blog/gsoc-skbio-gpu-array-api.html">previous update</a> covered making <code>DistanceMatrix</code> itself able to hold a GPU-resident buffer. That's the foundation; it doesn't do anything on its own unless the functions that consume a distance matrix know what to do with one. This update covers the first two: <strong>PERMANOVA</strong> and <strong>Mantel</strong>, opened as <a href="https://github.com/scikit-bio/scikit-bio/pull/2503" target="_blank">PR #2503</a> against the project's development branch.</p>
         <p>The goal was narrow on purpose: keep the exact semantics both functions already have, and only change <em>where</em> the computation happens based on where the input data lives.</p>
       </section>
 
@@ -92,7 +104,7 @@
         <span class="section-label">Engineering note</span>
         <h2>Fixing a limitation instead of shipping it</h2>
         <p>An early version of this work carried a real limitation: if the two distance matrices passed to <code>mantel</code> had their IDs in a different order, the Array API path raised, instead of reordering them the way the NumPy path already does. That was true when the code was first written, before the DistanceMatrix work landed.</p>
-        <p>Before writing that limitation into the PR description, it was worth checking whether it was still true. It wasn't. The DistanceMatrix work had already made the underlying reorder/filter utilities Array-API aware, which meant the existing id-alignment helper (<code>_order_dms</code>) worked on a GPU-resident matrix without any further changes — it just hadn't been wired back in yet. Wiring it in removed the limitation entirely: id reordering, the strict-subset case, and id lookup/remapping all now behave identically to the NumPy path, verified against a NumPy reference at floating-point precision.</p>
+        <p>Before writing that limitation into the PR description, it was worth checking whether it was still true. It wasn't. The DistanceMatrix work had already made the underlying reorder/filter utilities Array-API aware, which meant the existing id-alignment helper (<code>_order_dms</code>) worked on a GPU-resident matrix without any further changes &#8212; it just hadn't been wired back in yet. Wiring it in removed the limitation entirely: id reordering, the strict-subset case, and id lookup/remapping all now behave identically to the NumPy path, verified against a NumPy reference at floating-point precision.</p>
         <div class="callout green">
           <p>The smaller lesson generalizes: a documented limitation is a claim, and claims are worth re-checking against the current code before they go into a PR description, not just carried forward from when they were first true.</p>
         </div>
@@ -104,7 +116,7 @@
         <p>An independent review of the diff surfaced two gaps between the Array API path and the existing NumPy path, both since fixed:</p>
         <ul>
           <li><strong>Near-constant input warning.</strong> The NumPy Mantel path warns when one of the two distance vectors is close enough to constant that the Pearson/Spearman correlation becomes numerically unstable. The Array API path computed the same correlation but skipped the warning. Fixed by adding the same threshold check, verified to fire identically on both paths for near-constant input.</li>
-          <li><strong>Untested tie-handling.</strong> The existing test suite for the Array API path used continuous random distances, which never produce ties — so the average-rank tie-breaking logic in the Spearman path had no test exercising its non-trivial branch. Added a test using integer-valued distances specifically to force ties, comparing the result against the NumPy path at multiple points.</li>
+          <li><strong>Untested tie-handling.</strong> The existing test suite for the Array API path used continuous random distances, which never produce ties &#8212; so the average-rank tie-breaking logic in the Spearman path had no test exercising its non-trivial branch. Added a test using integer-valued distances specifically to force ties, comparing the result against the NumPy path at multiple points.</li>
         </ul>
         <p>Both are now covered, and the Array API results match the existing implementation to floating-point precision across sizes and backends.</p>
       </section>
@@ -128,33 +140,24 @@
       <section id="next">
         <span class="section-label">Ahead</span>
         <h2>What's next</h2>
-        <p>This closes out the first-pass GPU support for PERMANOVA and Mantel — correctness first, matching Igor's stated priority that speed is secondary at this stage. Two things are explicitly deferred as performance follow-ups rather than correctness gaps: each Monte-Carlo permutation currently does a small host-to-device transfer inside the loop, and the Spearman path does a one-time host-side assembly of the ranked matrix. Both are candidates for the next phase of work, alongside the Numba <code>@cuda.jit</code>/<code>@hip.jit</code> kernel backend that the project's roadmap targets for squeezing out real GPU performance rather than just GPU correctness. Distance-matrix class polish (including condensed-form support on GPU) is queued in parallel.</p>
+        <p>This closes out the first-pass GPU support for PERMANOVA and Mantel &#8212; correctness first, matching Igor's stated priority that speed is secondary at this stage. Two things are explicitly deferred as performance follow-ups rather than correctness gaps: each Monte-Carlo permutation currently does a small host-to-device transfer inside the loop, and the Spearman path does a one-time host-side assembly of the ranked matrix. Both are candidates for the next phase of work, alongside the Numba <code>@cuda.jit</code>/<code>@hip.jit</code> kernel backend that the project's roadmap targets for squeezing out real GPU performance rather than just GPU correctness. Distance-matrix class polish (including condensed-form support on GPU) is queued in parallel.</p>
         <div class="callout amber">
-          <p>Correctness first, then speed — the same order the CPU phase followed, now repeating on the GPU side.</p>
+          <p>Correctness first, then speed &#8212; the same order the CPU phase followed, now repeating on the GPU side.</p>
         </div>
       </section>
     </article>
   </div>
 
   <nav class="post-footer-nav">
-    <a href="gsoc-skbio-gpu-array-api.html" class="btn-ghost">← Milestone 3</a>
-    <a href="gsoc-scikit-bio-numba.html#milestones" class="btn-ghost">GSoC hub →</a>
+    <a href="/blog/gsoc-skbio-gpu-array-api.html" class="btn-ghost">&#8592; Milestone 3</a>
+    <a href="/blog/gsoc-scikit-bio-numba.html#milestones" class="btn-ghost">GSoC hub &#8594;</a>
   </nav>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <strong>Abid Khan</strong>
-      <span class="footer-muted">Builder, Operator, Shipper</span>
-    </div>
-    <div class="footer-links">
-      <a href="../index.html">Portfolio</a>
-      <a href="index.html">Blog</a>
-      <a href="https://github.com/LarytheLord" target="_blank">GitHub</a>
-    </div>
-  </div>
-</footer>
+<!--foot-->
+<footer class="foot"><div class="wrap"><nav aria-label="Elsewhere"><a href="/Abid-Khan-CV.pdf">CV</a><a href="https://github.com/LarytheLord">GitHub</a><a href="https://linkedin.com/in/abikhn">LinkedIn</a><a href="https://x.com/larysonlawliet">X</a><a class="mail" href="/Abid-Khan-CV.pdf" data-u="llawlietbagsum" data-d="gmail.com">Email</a></nav><nav aria-label="More rooms"><a href="/builds.html">Builds</a><a href="/community.html">Community</a><a href="/garage.html">Garage</a></nav><p class="sp">Counts and dates on this site were checked on 21 Dec 2026. Every number has a source in data/claims.json.</p></div></footer>
+<script src="/js/site.js" defer></script>
+<!--/foot-->
 
 </body>
 </html>

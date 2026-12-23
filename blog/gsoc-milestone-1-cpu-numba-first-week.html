@@ -1,37 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GSoC 2026 Milestone 1: First Numba CPU Ports — Mantel and PERMANOVA</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/post.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B2B29'/%3E%3Cpath d='M8 24 16 7l8 17' fill='none' stroke='%23F2EEE6' stroke-width='3'/%3E%3Cpath d='M11 19h10' stroke='%23F2EEE6' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<!--meta-->
+<title>GSoC 2026 Milestone 1: First Numba CPU Ports  -  Mantel and PERMANOVA</title>
+<meta name="description" content="The official coding period began May 25, 2026. This is what shipped in the first stretch of work, what was in active review, and the engineering lessons that came out of it.">
+<link rel="canonical" href="https://abikhn.me/blog/gsoc-milestone-1-cpu-numba-first-week.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abid Khan">
+<meta property="og:title" content="GSoC 2026 Milestone 1: First Numba CPU Ports  -  Mantel and PERMANOVA">
+<meta property="og:description" content="The official coding period began May 25, 2026. This is what shipped in the first stretch of work, what was in active review, and the engineering lessons that came out of it.">
+<meta property="og:url" content="https://abikhn.me/blog/gsoc-milestone-1-cpu-numba-first-week.html">
+<meta property="og:image" content="https://abikhn.me/pf.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GSoC 2026 Milestone 1: First Numba CPU Ports  -  Mantel and PERMANOVA">
+<meta name="twitter:description" content="The official coding period began May 25, 2026. This is what shipped in the first stretch of work, what was in active review, and the engineering lessons that came out of it.">
+<meta name="twitter:image" content="https://abikhn.me/pf.jpg">
+<!--/meta-->
 </head>
-<body>
+<body class="notebook">
 
-<header>
-  <nav>
-    <div class="nav-container">
-      <h1><a href="../index.html">Abid Khan</a></h1>
-      <a href="index.html" class="nav-back">← All Posts</a>
-    </div>
-  </nav>
-</header>
+<!--rail-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail"><div class="rail-in"><a class="name" href="/">Abid Khan</a><nav aria-label="Main"><a href="/research.html">Research</a><a href="/gpu.html">GPU</a><a href="/open-source.html">Open source</a><a href="/animals.html">Animals</a><a href="/log/" aria-current=page>Log</a></nav></div><div class="rail-ticker mono" data-ticker>last merged: loading the ledger</div></header>
+<!--/rail-->
 
-<main>
+<main id="main">
   <section class="post-hero">
     <div class="post-hero-inner">
-      <span class="post-eyebrow">GSoC 2026 · Milestone 1 of 4 · scikit-bio</span>
+      <span class="post-eyebrow">GSoC 2026 &#183; Milestone 1 of 4 &#183; scikit-bio</span>
       <h1>First Numba CPU Ports: Mantel and PERMANOVA</h1>
       <p class="post-hero-lead">The official coding period began May 25, 2026. This is what shipped in the first stretch of work, what was in active review, and the engineering lessons that came out of it.</p>
       <div class="post-meta-row">
         <span class="badge green">PR #2464 merged</span>
         <span class="badge green">PR #2468 merged</span>
-        <span class="badge amber">PR #2470 in review</span>
+        <span class="badge green">PR #2470 merged 31 May 2026</span>
       </div>
       <div class="post-hero-links">
-        <a href="gsoc-scikit-bio-numba.html#milestones" class="btn-primary">← GSoC hub</a>
-        <a href="https://github.com/scikit-bio/scikit-bio" target="_blank" class="btn-ghost">scikit-bio ↗</a>
+        <a href="/blog/gsoc-scikit-bio-numba.html#milestones" class="btn-primary">&#8592; GSoC hub</a>
+        <a href="https://github.com/scikit-bio/scikit-bio" target="_blank" class="btn-ghost">scikit-bio &#8599;</a>
       </div>
     </div>
   </section>
@@ -39,7 +51,7 @@
   <div class="post-hero-inner">
     <div class="stat-strip">
       <div class="stat-strip-item"><strong>2</strong><span>PRs merged</span></div>
-      <div class="stat-strip-item"><strong>1</strong><span>PR in review</span></div>
+      <div class="stat-strip-item"><strong>1</strong><span>PR, merged 31 May 2026</span></div>
       <div class="stat-strip-item"><strong>4 OS</strong><span>CI matrix</span></div>
       <div class="stat-strip-item"><strong>May 2026</strong><span>Week one</span></div>
     </div>
@@ -142,31 +154,22 @@ def natural_sW(mat, group_sizes, grouping):
           <li><strong>GPU <code>@cuda.jit</code> implementation.</strong> Builds on the optimized CPU code. The partials pattern from the parfor workaround already aligns with the structure needed for this transition.</li>
         </ol>
         <div class="callout green">
-          <p>All of this landed by the end of June — covered in the <a href="gsoc-milestone-2-cpu-numba-complete.html">next milestone</a>.</p>
+          <p>All of this landed by the end of June &#8212; covered in the <a href="/blog/gsoc-milestone-2-cpu-numba-complete.html">next milestone</a>.</p>
         </div>
       </section>
     </article>
   </div>
 
   <nav class="post-footer-nav">
-    <a href="gsoc-scikit-bio-numba.html#milestones" class="btn-ghost">← GSoC hub</a>
-    <a href="gsoc-milestone-2-cpu-numba-complete.html" class="btn-ghost">Next: CPU Numba Complete →</a>
+    <a href="/blog/gsoc-scikit-bio-numba.html#milestones" class="btn-ghost">&#8592; GSoC hub</a>
+    <a href="/blog/gsoc-milestone-2-cpu-numba-complete.html" class="btn-ghost">Next: CPU Numba Complete &#8594;</a>
   </nav>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <strong>Abid Khan</strong>
-      <span class="footer-muted">Builder, Operator, Shipper</span>
-    </div>
-    <div class="footer-links">
-      <a href="../index.html">Portfolio</a>
-      <a href="index.html">Blog</a>
-      <a href="https://github.com/LarytheLord" target="_blank">GitHub</a>
-    </div>
-  </div>
-</footer>
+<!--foot-->
+<footer class="foot"><div class="wrap"><nav aria-label="Elsewhere"><a href="/Abid-Khan-CV.pdf">CV</a><a href="https://github.com/LarytheLord">GitHub</a><a href="https://linkedin.com/in/abikhn">LinkedIn</a><a href="https://x.com/larysonlawliet">X</a><a class="mail" href="/Abid-Khan-CV.pdf" data-u="llawlietbagsum" data-d="gmail.com">Email</a></nav><nav aria-label="More rooms"><a href="/builds.html">Builds</a><a href="/community.html">Community</a><a href="/garage.html">Garage</a></nav><p class="sp">Counts and dates on this site were checked on 21 Dec 2026. Every number has a source in data/claims.json.</p></div></footer>
+<script src="/js/site.js" defer></script>
+<!--/foot-->
 
 </body>
 </html>
