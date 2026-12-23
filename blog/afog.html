@@ -1,40 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AFOG: The Origin Story Behind Open Permit</title>
-  <meta name="description" content="AFOG was the 10-hour hackathon prototype that became Open Permit. This is the original story - the name, the night, the idea that it could scale.">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Abid Khan">
-  <meta property="og:title" content="AFOG: The Origin Story Behind Open Permit">
-  <meta property="og:description" content="AFOG was the 10-hour hackathon prototype that became Open Permit. This is the original story - the name, the night, the idea that it could scale.">
-  <meta property="og:url" content="https://abikhn.me/blog/afog.html">
-  <meta property="og:image" content="https://abikhn.me/pf.jpg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="AFOG: The Origin Story Behind Open Permit">
-  <meta name="twitter:description" content="AFOG was the 10-hour hackathon prototype that became Open Permit. This is the original story - the name, the night, the idea that it could scale.">
-  <meta name="twitter:image" content="https://abikhn.me/pf.jpg">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/post.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B2B29'/%3E%3Cpath d='M8 24 16 7l8 17' fill='none' stroke='%23F2EEE6' stroke-width='3'/%3E%3Cpath d='M11 19h10' stroke='%23F2EEE6' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<!--meta-->
+<title>AFOG: The Origin Story Behind Open Permit</title>
+<meta name="description" content="AFOG was the 10-hour hackathon prototype that became Open Permit. This is the original story - the name, the night, the idea that it could scale.">
+<link rel="canonical" href="https://abikhn.me/blog/afog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abid Khan">
+<meta property="og:title" content="AFOG: The Origin Story Behind Open Permit">
+<meta property="og:description" content="AFOG was the 10-hour hackathon prototype that became Open Permit. This is the original story - the name, the night, the idea that it could scale.">
+<meta property="og:url" content="https://abikhn.me/blog/afog.html">
+<meta property="og:image" content="https://abikhn.me/pf.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AFOG: The Origin Story Behind Open Permit">
+<meta name="twitter:description" content="AFOG was the 10-hour hackathon prototype that became Open Permit. This is the original story - the name, the night, the idea that it could scale.">
+<meta name="twitter:image" content="https://abikhn.me/pf.jpg">
+<!--/meta-->
 </head>
-<body>
+<body class="notebook">
 
-<header>
-  <nav>
-    <div class="nav-container">
-      <h1><a href="../index.html">Abid Khan</a></h1>
-      <a href="index.html" class="nav-back">← All Posts</a>
-    </div>
-  </nav>
-</header>
+<!--rail-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail"><div class="rail-in"><a class="name" href="/">Abid Khan</a><nav aria-label="Main"><a href="/research.html">Research</a><a href="/gpu.html">GPU</a><a href="/open-source.html">Open source</a><a href="/animals.html">Animals</a><a href="/log/" aria-current=page>Log</a></nav></div><div class="rail-ticker mono" data-ticker>last merged: loading the ledger</div></header>
+<!--/rail-->
 
-<main>
+<main id="main">
   <section class="post-hero">
     <div class="post-hero-inner">
-      <span class="post-eyebrow">Civic Tech · Origin Story</span>
+      <span class="post-eyebrow">Civic Tech &#183; Origin Story</span>
       <h1>AFOG: The Origin Story Behind Open Permit</h1>
-      <p class="post-hero-lead">AFOG was the 10-hour hackathon prototype that became Open Permit. This is the original story — the name, the night, the idea that it could scale.</p>
+      <p class="post-hero-lead">AFOG was the 10-hour hackathon prototype that became Open Permit. This is the original story &#8212; the name, the night, the idea that it could scale.</p>
       <div class="post-meta-row">
         <span class="badge amber">The Original Hack</span>
         <span class="badge green">Became Open Permit</span>
@@ -51,26 +52,22 @@
       <section id="what-afog-was">
         <span class="section-label">Origin</span>
         <h2>What AFOG Was</h2>
-        <p>AFOG stood for Automated Factory Farm Objection Generator. The name was precise — this was a tool built specifically to help communities object to factory farm permit applications. Built at Code4Compassion Mumbai, organized by Open Paws and Electric Sheep, in a 10-hour sprint.</p>
+        <p>AFOG stood for Automated Factory Farm Objection Generator. The name was precise &#8212; this was a tool built specifically to help communities object to factory farm permit applications. Built at Code4Compassion Mumbai, organized by Open Paws and Electric Sheep, in a 10-hour sprint.</p>
         <p>The prototype did one thing: ingest a planning permit document, run it through Google Gemini, and produce a legally-structured objection letter with appropriate citations. Work that normally takes lawyers weeks, done in seconds.</p>
         <div class="card-grid">
           <div class="info-card">
-            <span class="card-icon">🏭</span>
             <h4>The Target: Factory Farms</h4>
             <p>Factory farm permit applications affect thousands of people. The 21-day objection windows are unforgiving. Communities lose not because they lack passion, but because they lack legal firepower.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">⚡</span>
             <h4>The Insight</h4>
             <p>Legal objection letters follow patterns. Gemini could learn those patterns, match them to jurisdiction-specific statutes, and generate valid letters faster than any individual lawyer.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">🏆</span>
             <h4>The Result</h4>
-            <p>Won Code4Compassion Mumbai. But more importantly: proved the core technology worked. The prototype was crude, India-specific, and factory-farm-only. The technology was jurisdiction-agnostic.</p>
+            <p>Built at Code4Compassion Mumbai. But more importantly: proved the core technology worked. The prototype was crude, India-specific, and factory-farm-only. The technology was jurisdiction-agnostic.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">🌱</span>
             <h4>The Question It Raised</h4>
             <p>"Could this work for any government permit? In any country? For any community facing harmful development?" The answer to all three was yes. That realization forced the rebrand.</p>
           </div>
@@ -80,18 +77,16 @@
       <section id="why-rebrand">
         <span class="section-label">Evolution</span>
         <h2>Why AFOG Became Open Permit</h2>
-        <p>The technology was never actually about factory farms. Factory farms were the first use case, and Code4Compassion's focus on animal welfare made them the obvious starting point. But the underlying engine — ingest permit, identify legal grounds, generate objection letter with citations — worked for any permit type in any jurisdiction.</p>
-        <p>When AARC Pre-Accelerator accepted the project, the mandate was clear: the name had to reflect the actual scope. "Automated Factory Farm Objection Generator" tells you what version 1 did. "Open Permit" tells you what the platform can become — a civic intelligence layer for any government permit process, anywhere.</p>
+        <p>The technology was never actually about factory farms. Factory farms were the first use case, and Code4Compassion's focus on animal welfare made them the obvious starting point. But the underlying engine &#8212; ingest permit, identify legal grounds, generate objection letter with citations &#8212; worked for any permit type in any jurisdiction.</p>
+        <p>When AARC Pre-Accelerator accepted the project, the mandate was clear: the name had to reflect the actual scope. "Automated Factory Farm Objection Generator" tells you what version 1 did. "Open Permit" tells you what the platform can become &#8212; a civic intelligence layer for any government permit process, anywhere.</p>
         <div class="card-grid">
           <div class="info-card">
-            <span class="card-icon">🔄</span>
             <h4>Same Core Technology</h4>
-            <p>The Gemini integration, the legal framework parser, the objection letter generator — all carried forward from AFOG. The rebrand didn't require a rewrite. It required expanding the legal framework library.</p>
+            <p>The Gemini integration, the legal framework parser, the objection letter generator &#8212; all carried forward from AFOG. The rebrand didn't require a rewrite. It required expanding the legal framework library.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">🌍</span>
             <h4>Jurisdiction-Agnostic by Design</h4>
-            <p>The AFOG prototype accidentally built something jurisdiction-agnostic. The legal citation system used structured templates — swapping Indian law for UK or Australian law was a data problem, not an architecture problem.</p>
+            <p>The AFOG prototype accidentally built something jurisdiction-agnostic. The legal citation system used structured templates &#8212; swapping Indian law for UK or Australian law was a data problem, not an architecture problem.</p>
           </div>
         </div>
       </section>
@@ -99,10 +94,10 @@
       <section id="c4c-context">
         <span class="section-label">Context</span>
         <h2>About Code4Compassion</h2>
-        <p>Code4Compassion is a hackathon series organized by Open Paws and Electric Sheep — focused on building technology for animal welfare and environmental advocacy. The Mumbai event brought together developers, legal researchers, and animal welfare advocates for a 10-hour build sprint.</p>
+        <p>Code4Compassion is a hackathon series organized by Open Paws and Electric Sheep &#8212; focused on building technology for animal welfare and environmental advocacy. The Mumbai event brought together developers, legal researchers, and animal welfare advocates for a 10-hour build sprint.</p>
         <p>AFOG was built at that first Mumbai event. The Berlin C4C hackathon followed, where LEWS (Livestock Early Warning System) was built. Both projects came out of the same format: a focused problem, a tight timeline, and a team that cared about the outcome beyond the competition.</p>
         <div class="callout">
-          <p>Code4Compassion isn't just a hackathon — it's a pipeline. Projects that win get support, mentorship, and integration into the Open Paws ecosystem. AFOG became Open Permit. LEWS is still in development. The format produces real platforms, not just demos.</p>
+          <p>Code4Compassion isn't just a hackathon &#8212; it's a pipeline. Projects that win get support, mentorship, and integration into the Open Paws ecosystem. AFOG became Open Permit. LEWS is still in development. The format produces real platforms, not just demos.</p>
         </div>
       </section>
 
@@ -110,10 +105,10 @@
         <span class="section-label">Full Case Study</span>
         <h2>Read the Open Permit Story</h2>
         <div class="callout green">
-          <p>AFOG is now Open Permit — live in 8+ countries, 200+ permits ingested, 40 legal frameworks, 197 funder contacts. The AARC Pre-Accelerator case study covers the full journey from 10-hour prototype to civic intelligence platform. <a href="open-permit.html">Read the full case study →</a></p>
+          <p>AFOG is now Open Permit &#8212; live in 8+ countries, 200+ permits ingested, 40 legal frameworks, 197 funder contacts. The AARC Pre-Accelerator case study covers the full journey from 10-hour prototype to civic intelligence platform. <a href="/blog/open-permit.html">Read the full case study &#8594;</a></p>
         </div>
         <div style="margin-top: 1.5rem;">
-          <a href="open-permit.html" class="btn-primary">Read Full Case Study: Open Permit →</a>
+          <a href="/blog/open-permit.html" class="btn-primary">Read Full Case Study: Open Permit &#8594;</a>
         </div>
       </section>
 
@@ -121,24 +116,15 @@
   </div>
 
   <nav class="post-footer-nav">
-    <a href="index.html" class="btn-ghost">← All Posts</a>
-    <a href="open-permit.html" class="btn-ghost">Read Full Story: Open Permit →</a>
+    <a href="/log/" class="btn-ghost">&#8592; All Posts</a>
+    <a href="/blog/open-permit.html" class="btn-ghost">Read Full Story: Open Permit &#8594;</a>
   </nav>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <strong>Abid Khan</strong>
-      <span class="footer-muted">Builder, Operator, Shipper</span>
-    </div>
-    <div class="footer-links">
-      <a href="../index.html">Portfolio</a>
-      <a href="index.html">Blog</a>
-      <a href="https://github.com/LarytheLord" target="_blank">GitHub</a>
-    </div>
-  </div>
-</footer>
+<!--foot-->
+<footer class="foot"><div class="wrap"><nav aria-label="Elsewhere"><a href="/Abid-Khan-CV.pdf">CV</a><a href="https://github.com/LarytheLord">GitHub</a><a href="https://linkedin.com/in/abikhn">LinkedIn</a><a href="https://x.com/larysonlawliet">X</a><a class="mail" href="/Abid-Khan-CV.pdf" data-u="llawlietbagsum" data-d="gmail.com">Email</a></nav><nav aria-label="More rooms"><a href="/builds.html">Builds</a><a href="/community.html">Community</a><a href="/garage.html">Garage</a></nav><p class="sp">Counts and dates on this site were checked on 21 Dec 2026. Every number has a source in data/claims.json.</p></div></footer>
+<script src="/js/site.js" defer></script>
+<!--/foot-->
 
 </body>
 </html>

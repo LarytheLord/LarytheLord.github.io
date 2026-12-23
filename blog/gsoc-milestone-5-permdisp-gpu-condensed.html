@@ -1,24 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GSoC 2026: PERMDISP on the GPU and Faster Condensed Matrices</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/post.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B2B29'/%3E%3Cpath d='M8 24 16 7l8 17' fill='none' stroke='%23F2EEE6' stroke-width='3'/%3E%3Cpath d='M11 19h10' stroke='%23F2EEE6' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<!--meta-->
+<title>GSoC 2026: PERMDISP on the GPU and Faster Condensed Matrices</title>
+<meta name="description" content="What got merged after the PERMANOVA and Mantel GPU work: a PERMDISP GPU kernel that runs on NVIDIA and AMD, a switch to numba-cuda-mlir, and about a 5x speedup for Mantel on condensed matrices.">
+<link rel="canonical" href="https://abikhn.me/blog/gsoc-milestone-5-permdisp-gpu-condensed.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abid Khan">
+<meta property="og:title" content="GSoC 2026: PERMDISP on the GPU and Faster Condensed Matrices">
+<meta property="og:description" content="What got merged after the PERMANOVA and Mantel GPU work: a PERMDISP GPU kernel that runs on NVIDIA and AMD, a switch to numba-cuda-mlir, and about a 5x speedup for Mantel on condensed matrices.">
+<meta property="og:url" content="https://abikhn.me/blog/gsoc-milestone-5-permdisp-gpu-condensed.html">
+<meta property="og:image" content="https://abikhn.me/pf.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GSoC 2026: PERMDISP on the GPU and Faster Condensed Matrices">
+<meta name="twitter:description" content="What got merged after the PERMANOVA and Mantel GPU work: a PERMDISP GPU kernel that runs on NVIDIA and AMD, a switch to numba-cuda-mlir, and about a 5x speedup for Mantel on condensed matrices.">
+<meta name="twitter:image" content="https://abikhn.me/pf.jpg">
+<!--/meta-->
 </head>
-<body>
+<body class="notebook">
 
-<header>
-  <nav>
-    <div class="nav-container">
-      <h1><a href="../index.html">Abid Khan</a></h1>
-      <a href="index.html" class="nav-back">← All Posts</a>
-    </div>
-  </nav>
-</header>
+<!--rail-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail"><div class="rail-in"><a class="name" href="/">Abid Khan</a><nav aria-label="Main"><a href="/research.html">Research</a><a href="/gpu.html">GPU</a><a href="/open-source.html">Open source</a><a href="/animals.html">Animals</a><a href="/log/" aria-current=page>Log</a></nav></div><div class="rail-ticker mono" data-ticker>last merged: loading the ledger</div></header>
+<!--/rail-->
 
-<main>
+<main id="main">
   <section class="post-hero">
     <div class="post-hero-inner">
       <span class="post-eyebrow">GSoC 2026 &middot; Milestone 5 &middot; scikit-bio</span>
@@ -30,8 +42,8 @@
         <span class="badge amber">36 merged PRs</span>
       </div>
       <div class="post-hero-links">
-        <a href="gsoc-scikit-bio-numba.html#milestones" class="btn-primary">&larr; GSoC hub</a>
-        <a href="gsoc-skbio-permanova-mantel-gpu.html" class="btn-ghost">&larr; Milestone 4</a>
+        <a href="/blog/gsoc-scikit-bio-numba.html#milestones" class="btn-primary">&larr; GSoC hub</a>
+        <a href="/blog/gsoc-skbio-permanova-mantel-gpu.html" class="btn-ghost">&larr; Milestone 4</a>
       </div>
     </div>
   </section>
@@ -102,24 +114,15 @@
   </div>
 
   <nav class="post-footer-nav">
-    <a href="gsoc-skbio-permanova-mantel-gpu.html" class="btn-ghost">&larr; Milestone 4</a>
-    <a href="gsoc-scikit-bio-numba.html#milestones" class="btn-ghost">GSoC hub &rarr;</a>
+    <a href="/blog/gsoc-skbio-permanova-mantel-gpu.html" class="btn-ghost">&larr; Milestone 4</a>
+    <a href="/blog/gsoc-scikit-bio-numba.html#milestones" class="btn-ghost">GSoC hub &rarr;</a>
   </nav>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <strong>Abid Khan</strong>
-      <span class="footer-muted">Builder, Operator, Shipper</span>
-    </div>
-    <div class="footer-links">
-      <a href="../index.html">Portfolio</a>
-      <a href="index.html">Blog</a>
-      <a href="https://github.com/LarytheLord" target="_blank">GitHub</a>
-    </div>
-  </div>
-</footer>
+<!--foot-->
+<footer class="foot"><div class="wrap"><nav aria-label="Elsewhere"><a href="/Abid-Khan-CV.pdf">CV</a><a href="https://github.com/LarytheLord">GitHub</a><a href="https://linkedin.com/in/abikhn">LinkedIn</a><a href="https://x.com/larysonlawliet">X</a><a class="mail" href="/Abid-Khan-CV.pdf" data-u="llawlietbagsum" data-d="gmail.com">Email</a></nav><nav aria-label="More rooms"><a href="/builds.html">Builds</a><a href="/community.html">Community</a><a href="/garage.html">Garage</a></nav><p class="sp">Counts and dates on this site were checked on 21 Dec 2026. Every number has a source in data/claims.json.</p></div></footer>
+<script src="/js/site.js" defer></script>
+<!--/foot-->
 
 </body>
 </html>

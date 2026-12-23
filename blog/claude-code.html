@@ -1,40 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How Claude Code Manages Everything: Running 11 Projects Across 4 Domains</title>
-  <meta name="description" content="Claude Code is the operational backbone of 11 active projects spanning civic tech, healthcare AI, EdTech, and open source. This is the actual workflow - architecture sessions, data pipelines, pitch...">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Abid Khan">
-  <meta property="og:title" content="How Claude Code Manages Everything: Running 11 Projects Across 4 Domains">
-  <meta property="og:description" content="Claude Code is the operational backbone of 11 active projects spanning civic tech, healthcare AI, EdTech, and open source. This is the actual workflow - architecture sessions, data pipelines, pitch...">
-  <meta property="og:url" content="https://abikhn.me/blog/claude-code.html">
-  <meta property="og:image" content="https://abikhn.me/pf.jpg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="How Claude Code Manages Everything: Running 11 Projects Across 4 Domains">
-  <meta name="twitter:description" content="Claude Code is the operational backbone of 11 active projects spanning civic tech, healthcare AI, EdTech, and open source. This is the actual workflow - architecture sessions, data pipelines, pitch...">
-  <meta name="twitter:image" content="https://abikhn.me/pf.jpg">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/post.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B2B29'/%3E%3Cpath d='M8 24 16 7l8 17' fill='none' stroke='%23F2EEE6' stroke-width='3'/%3E%3Cpath d='M11 19h10' stroke='%23F2EEE6' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<!--meta-->
+<title>How Claude Code Manages Everything: Running 11 Projects Across 4 Domains</title>
+<meta name="description" content="Claude Code is the operational backbone of 11 active projects spanning civic tech, healthcare AI, EdTech, and open source. This is the actual workflow - architecture sessions, data pipelines, pitch...">
+<link rel="canonical" href="https://abikhn.me/blog/claude-code.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abid Khan">
+<meta property="og:title" content="How Claude Code Manages Everything: Running 11 Projects Across 4 Domains">
+<meta property="og:description" content="Claude Code is the operational backbone of 11 active projects spanning civic tech, healthcare AI, EdTech, and open source. This is the actual workflow - architecture sessions, data pipelines, pitch...">
+<meta property="og:url" content="https://abikhn.me/blog/claude-code.html">
+<meta property="og:image" content="https://abikhn.me/pf.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How Claude Code Manages Everything: Running 11 Projects Across 4 Domains">
+<meta name="twitter:description" content="Claude Code is the operational backbone of 11 active projects spanning civic tech, healthcare AI, EdTech, and open source. This is the actual workflow - architecture sessions, data pipelines, pitch...">
+<meta name="twitter:image" content="https://abikhn.me/pf.jpg">
+<!--/meta-->
 </head>
-<body>
+<body class="notebook">
 
-<header>
-  <nav>
-    <div class="nav-container">
-      <h1><a href="../index.html">Abid Khan</a></h1>
-      <a href="index.html" class="nav-back">← All Posts</a>
-    </div>
-  </nav>
-</header>
+<!--rail-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail"><div class="rail-in"><a class="name" href="/">Abid Khan</a><nav aria-label="Main"><a href="/research.html">Research</a><a href="/gpu.html">GPU</a><a href="/open-source.html">Open source</a><a href="/animals.html">Animals</a><a href="/log/" aria-current=page>Log</a></nav></div><div class="rail-ticker mono" data-ticker>last merged: loading the ledger</div></header>
+<!--/rail-->
 
-<main>
+<main id="main">
   <section class="post-hero">
     <div class="post-hero-inner">
-      <span class="post-eyebrow">Workflow · Productivity · Deep Dive</span>
+      <span class="post-eyebrow">Workflow &#183; Productivity &#183; Deep Dive</span>
       <h1>How Claude Code Manages Everything: Running 11 Projects Across 4 Domains</h1>
-      <p class="post-hero-lead">Claude Code is the operational backbone of 11 active projects spanning civic tech, healthcare AI, EdTech, and open source. This is the actual workflow — architecture sessions, data pipelines, pitch decks, OSS contributions.</p>
+      <p class="post-hero-lead">Claude Code is the operational backbone of 11 active projects spanning civic tech, healthcare AI, EdTech, and open source. This is the actual workflow &#8212; architecture sessions, data pipelines, pitch decks, OSS contributions.</p>
       <div class="post-meta-row">
         <span class="badge amber">6-7 Sessions/Day</span>
         <span class="badge blue">11 Active Projects</span>
@@ -47,8 +48,8 @@
   <div class="post-hero-inner">
     <div class="stat-strip">
       <div class="stat-strip-item"><strong>11</strong><span>Active projects</span></div>
-      <div class="stat-strip-item"><strong>6–7</strong><span>Sessions per day</span></div>
-      <div class="stat-strip-item"><strong>4–5x</strong><span>Force multiplier</span></div>
+      <div class="stat-strip-item"><strong>6&#8211;7</strong><span>Sessions per day</span></div>
+      <div class="stat-strip-item"><strong>4&#8211;5x</strong><span>Force multiplier</span></div>
       <div class="stat-strip-item"><strong>4</strong><span>Domains</span></div>
       <div class="stat-strip-item"><strong>OSS</strong><span>PR workflow supported</span></div>
     </div>
@@ -142,29 +143,24 @@
         <h2>5 Patterns</h2>
         <div class="card-grid">
           <div class="info-card highlight-card">
-            <span class="card-icon">🏗</span>
             <h4>Architecture Sessions</h4>
-            <p>When starting a new feature: open a session with full context — what exists, what needs to exist, what could go wrong. The back-and-forth surfaces edge cases and challenges assumptions before a line of code is written.</p>
+            <p>When starting a new feature: open a session with full context &#8212; what exists, what needs to exist, what could go wrong. The back-and-forth surfaces edge cases and challenges assumptions before a line of code is written.</p>
           </div>
           <div class="info-card highlight-card">
-            <span class="card-icon">🔄</span>
             <h4>Data Pipeline Development</h4>
             <p>A surprising amount of work is data pipelines, not UIs. 197-contact funder CSVs for Open Permit, financial modeling for the Guild. All managed through Claude Code sessions.</p>
           </div>
           <div class="info-card highlight-card">
-            <span class="card-icon">📊</span>
             <h4>Pitch &amp; Strategy Work</h4>
             <p>AARC Demo Day decks, SFF grant framing, Dasra outreach strategy, Adventurers Guild financial model. Non-technical work is a large fraction of total Claude Code usage.</p>
           </div>
           <div class="info-card highlight-card">
-            <span class="card-icon">🐙</span>
             <h4>OSS Contribution Workflow</h4>
             <p>Codebase understanding, PR description drafting, test convention matching, review iteration. This workflow supports contributions across scientific Python, sustainability tooling, developer infrastructure, and Open Paws production repos.</p>
           </div>
           <div class="info-card highlight-card">
-            <span class="card-icon">🖥</span>
             <h4>Infrastructure Decisions</h4>
-            <p>The Yotta evaluation (29 services, 11 projects, 63% savings), SMS provider selection, Supabase alternatives analysis — complex tradeoff evaluations managed collaboratively.</p>
+            <p>The Yotta evaluation (29 services, 11 projects, 63% savings), SMS provider selection, Supabase alternatives analysis &#8212; complex tradeoff evaluations managed collaboratively.</p>
           </div>
         </div>
       </section>
@@ -173,7 +169,7 @@
         <span class="section-label">Core Value</span>
         <h2>The Meta-Pattern: Institutional Memory</h2>
         <div class="callout purple">
-          <p>"Across 100+ conversations, Claude Code has accumulated context about how all 11 projects relate. Each new session starts with context. That compounding context is the real value — not any individual code generation, but the coherent understanding of how Knight Medicare's safety requirements inform Open Permit's data handling, how the Guild's rank system maps to Open Paws' intern pipeline, how the Yotta migration affects all of them."</p>
+          <p>"Across 100+ conversations, Claude Code has accumulated context about how all 11 projects relate. Each new session starts with context. That compounding context is the real value &#8212; not any individual code generation, but the coherent understanding of how Knight Medicare's safety requirements inform Open Permit's data handling, how the Guild's rank system maps to Open Paws' intern pipeline, how the Yotta migration affects all of them."</p>
         </div>
         <p>Without that compounding context, running 11 projects means constantly re-explaining architecture decisions, re-justifying product choices, and re-litigating infrastructure tradeoffs. With it, each session builds on the last. The velocity compounds.</p>
       </section>
@@ -182,11 +178,11 @@
         <span class="section-label">Scope</span>
         <h2>What Claude Code Doesn't Do</h2>
         <ul>
-          <li><strong>Clinical decisions</strong> — Knight Medicare's clinical protocol is the clinical co-founder's domain. Claude Code doesn't touch disorder classification or therapeutic approach selection.</li>
-          <li><strong>Relationship building</strong> — Funder meetings, hackathon networking, team management, and mentor relationships require human presence and judgment.</li>
-          <li><strong>Creative vision</strong> — "What should we build next" decisions come from product intuition and domain knowledge, not AI sessions.</li>
-          <li><strong>Shipping discipline</strong> — Deciding what to ship today vs. next month, what to cut, what to delay. Prioritization is a human judgment call.</li>
-          <li><strong>Accountability</strong> — When code breaks at 2 AM, when a deadline slips, when a grant application gets rejected — that's on me. Claude Code accelerates the work; it doesn't share the consequences.</li>
+          <li><strong>Clinical decisions</strong> &#8212; Knight Medicare's clinical protocol is the clinical co-founder's domain. Claude Code doesn't touch disorder classification or therapeutic approach selection.</li>
+          <li><strong>Relationship building</strong> &#8212; Funder meetings, hackathon networking, team management, and mentor relationships require human presence and judgment.</li>
+          <li><strong>Creative vision</strong> &#8212; "What should we build next" decisions come from product intuition and domain knowledge, not AI sessions.</li>
+          <li><strong>Shipping discipline</strong> &#8212; Deciding what to ship today vs. next month, what to cut, what to delay. Prioritization is a human judgment call.</li>
+          <li><strong>Accountability</strong> &#8212; When code breaks at 2 AM, when a deadline slips, when a grant application gets rejected &#8212; that's on me. Claude Code accelerates the work; it doesn't share the consequences.</li>
         </ul>
       </section>
 
@@ -197,25 +193,25 @@
           <div class="code-block-header"><span>Typical Day Structure</span></div>
           <pre>
 Morning Block (2-3 sessions)
-├── Architecture session for current sprint priority
-├── Code review / PR iteration on OSS contributions
-└── Data pipeline work or CSV processing
+&#9500;&#9472;&#9472; Architecture session for current sprint priority
+&#9500;&#9472;&#9472; Code review / PR iteration on OSS contributions
+&#9492;&#9472;&#9472; Data pipeline work or CSV processing
 
 Afternoon Block (2-3 sessions)
-├── Feature development (main project in sprint)
-├── Pitch/strategy work or funder outreach material
-└── Cross-project infrastructure decisions
+&#9500;&#9472;&#9472; Feature development (main project in sprint)
+&#9500;&#9472;&#9472; Pitch/strategy work or funder outreach material
+&#9492;&#9472;&#9472; Cross-project infrastructure decisions
 
 Evening Block (1-2 sessions)
-├── OSS PR preparation for new contributions
-├── Documentation and planning for next day
-└── Review feedback / iterate on open PRs
+&#9500;&#9472;&#9472; OSS PR preparation for new contributions
+&#9500;&#9472;&#9472; Documentation and planning for next day
+&#9492;&#9472;&#9472; Review feedback / iterate on open PRs
 
 Weekly Cadence
-├── Architecture review session per major project
-├── Financial model update (Guild/Open Permit)
-├── Open Paws operations and India entity work
-└── Portfolio and career materials update</pre>
+&#9500;&#9472;&#9472; Architecture review session per major project
+&#9500;&#9472;&#9472; Financial model update (Guild/Open Permit)
+&#9500;&#9472;&#9472; Open Paws operations and India entity work
+&#9492;&#9472;&#9472; Portfolio and career materials update</pre>
         </div>
       </section>
 
@@ -223,14 +219,14 @@ Weekly Cadence
         <span class="section-label">Stats</span>
         <h2>By The Numbers</h2>
         <div class="code-block">
-          <div class="code-block-header"><span>Claude Code Impact — March 2026</span></div>
+          <div class="code-block-header"><span>Claude Code Impact &#8212; March 2026</span></div>
           <pre>
 Projects Under Active Development
-├── Civic Tech:          Open Permit (8+ countries, 200+ permits)
-├── Healthcare AI:       Knight Medicare (27 disorders, 10 modalities)
-├── EdTech:              Adventurers Guild
-├── Open Source:         Open Paws (RAG, LEWS, infra)
-└── Cross-cutting:       Infrastructure, fundraising, career
+&#9500;&#9472;&#9472; Civic Tech:          Open Permit (8+ countries, 200+ permits)
+&#9500;&#9472;&#9472; Healthcare AI:       Knight Medicare (27 disorders, 10 modalities)
+&#9500;&#9472;&#9472; EdTech:              Adventurers Guild
+&#9500;&#9472;&#9472; Open Source:         Open Paws (RAG, LEWS, infra)
+&#9492;&#9472;&#9472; Cross-cutting:       Infrastructure, fundraising, career
 
 Sessions Per Day:        6-7 average
 Force Multiplier:        4-5x (conservative estimate)
@@ -245,7 +241,7 @@ Non-code Sessions:       ~40% of total usage</pre>
         <span class="section-label">Takeaway</span>
         <h2>Key Lesson</h2>
         <div class="callout amber">
-          <p>Claude Code isn't a replacement for engineering skill — it's a multiplier. Batman doesn't fight crime because he has gadgets. He has the judgment to use them effectively, and the gadgets extend his reach. Claude Code is my Batcave. The judgment about what to build, how to prioritize, what tradeoffs to make — that's still entirely human. The execution velocity is not.</p>
+          <p>Claude Code isn't a replacement for engineering skill &#8212; it's a multiplier. Batman doesn't fight crime because he has gadgets. He has the judgment to use them effectively, and the gadgets extend his reach. Claude Code is my Batcave. The judgment about what to build, how to prioritize, what tradeoffs to make &#8212; that's still entirely human. The execution velocity is not.</p>
         </div>
       </section>
 
@@ -253,24 +249,15 @@ Non-code Sessions:       ~40% of total usage</pre>
   </div>
 
   <nav class="post-footer-nav">
-    <a href="infrastructure.html" class="btn-ghost">← Infrastructure</a>
-    <a href="afog.html" class="btn-ghost">Next: AFOG Origin Story →</a>
+    <a href="/blog/infrastructure.html" class="btn-ghost">&#8592; Infrastructure</a>
+    <a href="/blog/afog.html" class="btn-ghost">Next: AFOG Origin Story &#8594;</a>
   </nav>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <strong>Abid Khan</strong>
-      <span class="footer-muted">Builder, Operator, Shipper</span>
-    </div>
-    <div class="footer-links">
-      <a href="../index.html">Portfolio</a>
-      <a href="index.html">Blog</a>
-      <a href="https://github.com/LarytheLord" target="_blank">GitHub</a>
-    </div>
-  </div>
-</footer>
+<!--foot-->
+<footer class="foot"><div class="wrap"><nav aria-label="Elsewhere"><a href="/Abid-Khan-CV.pdf">CV</a><a href="https://github.com/LarytheLord">GitHub</a><a href="https://linkedin.com/in/abikhn">LinkedIn</a><a href="https://x.com/larysonlawliet">X</a><a class="mail" href="/Abid-Khan-CV.pdf" data-u="llawlietbagsum" data-d="gmail.com">Email</a></nav><nav aria-label="More rooms"><a href="/builds.html">Builds</a><a href="/community.html">Community</a><a href="/garage.html">Garage</a></nav><p class="sp">Counts and dates on this site were checked on 21 Dec 2026. Every number has a source in data/claims.json.</p></div></footer>
+<script src="/js/site.js" defer></script>
+<!--/foot-->
 
 <script>
 const headings = document.querySelectorAll('.post-article h2, .post-article h3');

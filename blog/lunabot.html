@@ -1,38 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LunaBot: Autonomous Lunar Reconnaissance</title>
-  <meta name="description" content="Autonomous lunar reconnaissance rover for Artemis III pre-mission site selection. ROS2, Webots simulation, multi-sensor array, React mission dashboard. Regional Finalist recognition.">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Abid Khan">
-  <meta property="og:title" content="LunaBot: Autonomous Lunar Reconnaissance">
-  <meta property="og:description" content="Autonomous lunar reconnaissance rover for Artemis III pre-mission site selection. ROS2, Webots simulation, multi-sensor array, React mission dashboard. Regional Finalist recognition.">
-  <meta property="og:url" content="https://abikhn.me/blog/lunabot.html">
-  <meta property="og:image" content="https://abikhn.me/pf.jpg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="LunaBot: Autonomous Lunar Reconnaissance">
-  <meta name="twitter:description" content="Autonomous lunar reconnaissance rover for Artemis III pre-mission site selection. ROS2, Webots simulation, multi-sensor array, React mission dashboard. Regional Finalist recognition.">
-  <meta name="twitter:image" content="https://abikhn.me/pf.jpg">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/post.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B2B29'/%3E%3Cpath d='M8 24 16 7l8 17' fill='none' stroke='%23F2EEE6' stroke-width='3'/%3E%3Cpath d='M11 19h10' stroke='%23F2EEE6' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<!--meta-->
+<title>LunaBot: Autonomous Lunar Reconnaissance</title>
+<meta name="description" content="Autonomous lunar reconnaissance rover for Artemis III pre-mission site selection. ROS2, Webots simulation, multi-sensor array, React mission dashboard. Regional Finalist recognition.">
+<link rel="canonical" href="https://abikhn.me/blog/lunabot.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abid Khan">
+<meta property="og:title" content="LunaBot: Autonomous Lunar Reconnaissance">
+<meta property="og:description" content="Autonomous lunar reconnaissance rover for Artemis III pre-mission site selection. ROS2, Webots simulation, multi-sensor array, React mission dashboard. Regional Finalist recognition.">
+<meta property="og:url" content="https://abikhn.me/blog/lunabot.html">
+<meta property="og:image" content="https://abikhn.me/pf.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LunaBot: Autonomous Lunar Reconnaissance">
+<meta name="twitter:description" content="Autonomous lunar reconnaissance rover for Artemis III pre-mission site selection. ROS2, Webots simulation, multi-sensor array, React mission dashboard. Regional Finalist recognition.">
+<meta name="twitter:image" content="https://abikhn.me/pf.jpg">
+<!--/meta-->
 </head>
-<body>
+<body class="notebook">
 
-<header>
-  <nav>
-    <div class="nav-container">
-      <h1><a href="../index.html">Abid Khan</a></h1>
-      <a href="index.html" class="nav-back">← All Posts</a>
-    </div>
-  </nav>
-</header>
+<!--rail-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail"><div class="rail-in"><a class="name" href="/">Abid Khan</a><nav aria-label="Main"><a href="/research.html">Research</a><a href="/gpu.html">GPU</a><a href="/open-source.html">Open source</a><a href="/animals.html">Animals</a><a href="/log/" aria-current=page>Log</a></nav></div><div class="rail-ticker mono" data-ticker>last merged: loading the ledger</div></header>
+<!--/rail-->
 
-<main>
+<main id="main">
   <section class="post-hero">
     <div class="post-hero-inner">
-      <span class="post-eyebrow">Space Tech · Robotics · Case Study</span>
+      <span class="post-eyebrow">Space Tech &#183; Robotics &#183; Case Study</span>
       <h1>LunaBot: Autonomous Lunar Reconnaissance</h1>
       <p class="post-hero-lead">Autonomous lunar reconnaissance rover for Artemis III pre-mission site selection. ROS2, Webots simulation, multi-sensor array, React mission dashboard. Regional Finalist recognition.</p>
       <div class="post-meta-row">
@@ -41,7 +42,7 @@
         <span class="badge purple">NVIDIA Jetson Target</span>
       </div>
       <div class="post-hero-links">
-        <a href="https://github.com/LarytheLord/Civilization-in-Space-Nasa-Space-App-Challenge" target="_blank" class="btn-ghost">GitHub →</a>
+        <a href="https://github.com/LarytheLord/Civilization-in-Space-Nasa-Space-App-Challenge" target="_blank" class="btn-ghost">GitHub &#8594;</a>
       </div>
     </div>
   </section>
@@ -76,7 +77,7 @@
         <span class="section-label">Context</span>
         <h2>The Challenge</h2>
         <p>NASA's Artemis III mission requires selecting a pre-mission landing site on the lunar south pole. The problem: real-time Earth control is impractical due to communication delay. Orbital imagery resolution (0.5m/pixel) is insufficient for detecting surface-level hazards like boulders, small craters, and unstable regolith. Manual analysis by specialists takes months and still lacks ground-truth verification before astronauts land.</p>
-        <p>The solution had to be fully autonomous — a rover that could navigate, characterize terrain, score potential habitat sites, and stream data back to Earth without waiting for command confirmations on every action.</p>
+        <p>The solution had to be fully autonomous &#8212; a rover that could navigate, characterize terrain, score potential habitat sites, and stream data back to Earth without waiting for command confirmations on every action.</p>
         <div class="tech-grid">
           <span class="tech-pill amber">ROS2</span>
           <span class="tech-pill">Python</span>
@@ -92,45 +93,37 @@
       <section id="what-we-built">
         <span class="section-label">System</span>
         <h2>Autonomous Rover System</h2>
-        <p>Eight ROS2 nodes form the cognitive and operational architecture. Each node has a single responsibility and communicates via the ROS2 pub/sub system — loosely coupled, independently testable, and resilient to individual node failures.</p>
+        <p>Eight ROS2 nodes form the cognitive and operational architecture. Each node has a single responsibility and communicates via the ROS2 pub/sub system &#8212; loosely coupled, independently testable, and resilient to individual node failures.</p>
         <div class="card-grid">
           <div class="info-card">
-            <span class="card-icon">🧭</span>
             <h4>1. Navigation Controller</h4>
-            <p>Path planning with lunar terrain optimizations — handles low-gravity dynamics, regolith slip, and slope constraints. Implements A* with terrain cost maps.</p>
+            <p>Path planning with lunar terrain optimizations &#8212; handles low-gravity dynamics, regolith slip, and slope constraints. Implements A* with terrain cost maps.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">🔭</span>
             <h4>2. Sensor Fusion</h4>
             <p>Integrates LiDAR, stereo cameras, and IMU via SLAM (Simultaneous Localization and Mapping). Builds a real-time 3D terrain model as the rover moves.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">🏠</span>
             <h4>3. Habitat Monitor</h4>
-            <p>Tracks environmental parameters — temperature, radiation levels, dust density. Maintains alert thresholds and flags conditions outside mission parameters.</p>
+            <p>Tracks environmental parameters &#8212; temperature, radiation levels, dust density. Maintains alert thresholds and flags conditions outside mission parameters.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">🔧</span>
             <h4>4. Maintenance Patrol</h4>
             <p>Automated inspection routines for rover systems. Battery management, motor health monitoring, sensor calibration checks on schedule.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">🧠</span>
             <h4>5. AI Decision Engine</h4>
-            <p>Cognitive layer. Synthesizes data from all other nodes to make high-level mission decisions — when to investigate a candidate site, when to retreat from hazards.</p>
+            <p>Cognitive layer. Synthesizes data from all other nodes to make high-level mission decisions &#8212; when to investigate a candidate site, when to retreat from hazards.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">📊</span>
             <h4>6. Habitat Site Analyzer</h4>
             <p>Scores candidate sites on 4 axes: safety, buildability, resource score, and expandability. Produces ranked site recommendations for Mission Control.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">📡</span>
             <h4>7. WebSocket Bridge</h4>
             <p>Streams live telemetry, terrain data, and site scores from the ROS2 network to the browser dashboard. Sub-second latency for mission-critical monitoring.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">🖥</span>
             <h4>8. Web Dashboard</h4>
             <p>React frontend providing Mission Control with live telemetry, interactive terrain maps, site ranking tables, and mission timeline visualization.</p>
           </div>
@@ -169,27 +162,22 @@
         </div>
         <div class="card-grid">
           <div class="info-card">
-            <span class="card-icon">📡</span>
             <h4>LiDAR</h4>
             <p>Primary terrain mapping sensor. Generates point clouds for obstacle detection and slope calculation. Critical for SLAM localization in a GPS-free environment.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">📷</span>
             <h4>Stereo Cameras</h4>
             <p>Depth perception for close-range hazard detection. Visual odometry as IMU backup. Surface texture analysis for regolith stability assessment.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">🔄</span>
             <h4>IMU</h4>
             <p>Inertial Measurement Unit tracks orientation and acceleration. Essential for maintaining stability on uneven terrain and detecting tip-over risk.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">🌡</span>
             <h4>Temperature Sensors</h4>
-            <p>Monitors lunar surface temperature extremes (-173°C to 127°C). Feeds habitat monitoring node — critical for identifying thermally stable zones.</p>
+            <p>Monitors lunar surface temperature extremes (-173&#176;C to 127&#176;C). Feeds habitat monitoring node &#8212; critical for identifying thermally stable zones.</p>
           </div>
           <div class="info-card highlight-card">
-            <span class="card-icon">🔬</span>
             <h4>Spectrometer Simulation</h4>
             <p>Simulated spectral analysis for water ice detection. Lunar south pole permanently shadowed regions are the primary target for resource scoring.</p>
           </div>
@@ -201,22 +189,18 @@
         <h2>React Mission Dashboard</h2>
         <div class="card-grid">
           <div class="info-card">
-            <span class="card-icon">📊</span>
             <h4>Live Telemetry</h4>
-            <p>Real-time rover state — battery, motor health, sensor status, current coordinates. WebSocket stream with 1Hz update rate for critical metrics.</p>
+            <p>Real-time rover state &#8212; battery, motor health, sensor status, current coordinates. WebSocket stream with 1Hz update rate for critical metrics.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">🗺</span>
             <h4>Terrain Map Generation</h4>
-            <p>Live-rendered 3D terrain map updating as SLAM processes new LiDAR data. Interactive — Mission Control can click candidate zones for site analysis.</p>
+            <p>Live-rendered 3D terrain map updating as SLAM processes new LiDAR data. Interactive &#8212; Mission Control can click candidate zones for site analysis.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">🏆</span>
             <h4>Site Ranking</h4>
             <p>Scored site list updates in real-time. Sortable by any of the 4 scoring axes. Visual overlay on terrain map shows site positions and composite scores.</p>
           </div>
           <div class="info-card">
-            <span class="card-icon">📅</span>
             <h4>Mission Timeline</h4>
             <p>Planned vs. actual mission progress. Tracks exploration coverage, sites evaluated, and estimated remaining battery life against mission objectives.</p>
           </div>
@@ -227,7 +211,7 @@
         <span class="section-label">Achievement</span>
         <h2>Pitch</h2>
         <p>The pitch for LunaBot covered the full system: architecture, simulation results, scoring methodology, and the path from prototype to flight hardware.</p>
-        <p>The key differentiator in the evaluation wasn't the simulation — it was the architecture. Eight ROS2 nodes, clean separation of concerns, and a mission dashboard that made the autonomous decision-making legible to non-technical judges. Judges can't evaluate code. They evaluate whether you understand the problem deeply enough to explain the solution clearly.</p>
+        <p>The key differentiator in the evaluation wasn't the simulation &#8212; it was the architecture. Eight ROS2 nodes, clean separation of concerns, and a mission dashboard that made the autonomous decision-making legible to non-technical judges. Judges can't evaluate code. They evaluate whether you understand the problem deeply enough to explain the solution clearly.</p>
       </section>
 
       <section id="decisions">
@@ -237,17 +221,17 @@
           <div class="decision-box selected">
             <div class="decision-label">Selected</div>
             <h4>ROS2 over ROS1</h4>
-            <p>Real-time capabilities, DDS security layer, multi-robot support, and active maintenance. ROS1 is end-of-life — the right choice for a system targeting flight hardware.</p>
+            <p>Real-time capabilities, DDS security layer, multi-robot support, and active maintenance. ROS1 is end-of-life &#8212; the right choice for a system targeting flight hardware.</p>
           </div>
           <div class="decision-box selected">
             <div class="decision-label">Selected</div>
             <h4>Webots over Gazebo</h4>
-            <p>Better lunar environment simulation out of the box — regolith physics, vacuum conditions, solar illumination angles. Lower setup overhead for a hackathon timeline.</p>
+            <p>Better lunar environment simulation out of the box &#8212; regolith physics, vacuum conditions, solar illumination angles. Lower setup overhead for a hackathon timeline.</p>
           </div>
           <div class="decision-box neutral">
             <div class="decision-label">Considered</div>
             <h4>NVIDIA Jetson as target</h4>
-            <p>The compute-to-power ratio is optimal for solar-powered lunar operations. Jetson AGX Orin delivers 275 TOPS at 60W — no other hardware matches that for the use case.</p>
+            <p>The compute-to-power ratio is optimal for solar-powered lunar operations. Jetson AGX Orin delivers 275 TOPS at 60W &#8212; no other hardware matches that for the use case.</p>
           </div>
         </div>
       </section>
@@ -257,17 +241,14 @@
         <h2>Claude Code's Role</h2>
         <div class="card-grid">
           <div class="info-card highlight-card">
-            <span class="card-icon">🤖</span>
             <h4>ROS2 Architecture</h4>
-            <p>Designing the 8-node system, message type definitions, topic/service naming conventions, and launch file structure. ROS2 has a steep learning curve — Claude Code compressed weeks of documentation into working patterns.</p>
+            <p>Designing the 8-node system, message type definitions, topic/service naming conventions, and launch file structure. ROS2 has a steep learning curve &#8212; Claude Code compressed weeks of documentation into working patterns.</p>
           </div>
           <div class="info-card highlight-card">
-            <span class="card-icon">🌕</span>
             <h4>Simulation Setup</h4>
             <p>Webots world configuration for lunar terrain, gravity, and lighting. Physics parameters for regolith simulation. ROS2-Webots bridge configuration for sensor data routing.</p>
           </div>
           <div class="info-card highlight-card">
-            <span class="card-icon">📱</span>
             <h4>Dashboard Development</h4>
             <p>React dashboard architecture, WebSocket integration with the ROS2 bridge node, terrain visualization components, and real-time state management for mission-critical data.</p>
           </div>
@@ -278,7 +259,7 @@
         <span class="section-label">Takeaway</span>
         <h2>Key Lesson</h2>
         <div class="callout amber">
-          <p>Hackathon quality and production quality aren't mutually exclusive. The right abstractions (ROS2, Webots, React) combined with Claude Code for boilerplate meant the focus could stay on the novel parts — the scoring algorithm, the sensor fusion logic, the decision engine. You win hackathons by solving hard problems clearly, not by building more features.</p>
+          <p>Hackathon quality and production quality aren't mutually exclusive. The right abstractions (ROS2, Webots, React) combined with Claude Code for boilerplate meant the focus could stay on the novel parts &#8212; the scoring algorithm, the sensor fusion logic, the decision engine. You win hackathons by solving hard problems clearly, not by building more features.</p>
         </div>
       </section>
 
@@ -286,24 +267,15 @@
   </div>
 
   <nav class="post-footer-nav">
-    <a href="knight-medicare.html" class="btn-ghost">← Knight Medicare</a>
-    <a href="oss-contributions.html" class="btn-ghost">Next: OSS Contributions →</a>
+    <a href="/blog/knight-medicare.html" class="btn-ghost">&#8592; Knight Medicare</a>
+    <a href="/blog/oss-contributions.html" class="btn-ghost">Next: OSS Contributions &#8594;</a>
   </nav>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <strong>Abid Khan</strong>
-      <span class="footer-muted">Builder, Operator, Shipper</span>
-    </div>
-    <div class="footer-links">
-      <a href="../index.html">Portfolio</a>
-      <a href="index.html">Blog</a>
-      <a href="https://github.com/LarytheLord" target="_blank">GitHub</a>
-    </div>
-  </div>
-</footer>
+<!--foot-->
+<footer class="foot"><div class="wrap"><nav aria-label="Elsewhere"><a href="/Abid-Khan-CV.pdf">CV</a><a href="https://github.com/LarytheLord">GitHub</a><a href="https://linkedin.com/in/abikhn">LinkedIn</a><a href="https://x.com/larysonlawliet">X</a><a class="mail" href="/Abid-Khan-CV.pdf" data-u="llawlietbagsum" data-d="gmail.com">Email</a></nav><nav aria-label="More rooms"><a href="/builds.html">Builds</a><a href="/community.html">Community</a><a href="/garage.html">Garage</a></nav><p class="sp">Counts and dates on this site were checked on 21 Dec 2026. Every number has a source in data/claims.json.</p></div></footer>
+<script src="/js/site.js" defer></script>
+<!--/foot-->
 
 <script>
 const headings = document.querySelectorAll('.post-article h2, .post-article h3');

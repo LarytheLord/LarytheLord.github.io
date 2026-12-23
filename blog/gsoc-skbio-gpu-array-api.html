@@ -1,38 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GSoC 2026: Making scikit-bio's Distance Matrices GPU-Capable</title>
-  <meta name="description" content="A progress update from my GSoC 2026 project: bringing first-class GPU support to scikit-bio&#x27;s distance workflows through the Array API, so a distance matrix that already lives in GPU memory can flow...">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Abid Khan">
-  <meta property="og:title" content="GSoC 2026: Making scikit-bio&#x27;s Distance Matrices GPU-Capable">
-  <meta property="og:description" content="A progress update from my GSoC 2026 project: bringing first-class GPU support to scikit-bio&#x27;s distance workflows through the Array API, so a distance matrix that already lives in GPU memory can flow...">
-  <meta property="og:url" content="https://abikhn.me/blog/gsoc-skbio-gpu-array-api.html">
-  <meta property="og:image" content="https://abikhn.me/pf.jpg">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="GSoC 2026: Making scikit-bio&#x27;s Distance Matrices GPU-Capable">
-  <meta name="twitter:description" content="A progress update from my GSoC 2026 project: bringing first-class GPU support to scikit-bio&#x27;s distance workflows through the Array API, so a distance matrix that already lives in GPU memory can flow...">
-  <meta name="twitter:image" content="https://abikhn.me/pf.jpg">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/post.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B2B29'/%3E%3Cpath d='M8 24 16 7l8 17' fill='none' stroke='%23F2EEE6' stroke-width='3'/%3E%3Cpath d='M11 19h10' stroke='%23F2EEE6' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<!--meta-->
+<title>GSoC 2026: Making scikit-bio&#x27;s Distance Matrices GPU-Capable</title>
+<meta name="description" content="A progress update from my GSoC 2026 project: bringing first-class GPU support to scikit-bio&#x27;s distance workflows through the Array API, so a distance matrix that already lives in GPU memory can flow...">
+<link rel="canonical" href="https://abikhn.me/blog/gsoc-skbio-gpu-array-api.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abid Khan">
+<meta property="og:title" content="GSoC 2026: Making scikit-bio&#x27;s Distance Matrices GPU-Capable">
+<meta property="og:description" content="A progress update from my GSoC 2026 project: bringing first-class GPU support to scikit-bio&#x27;s distance workflows through the Array API, so a distance matrix that already lives in GPU memory can flow...">
+<meta property="og:url" content="https://abikhn.me/blog/gsoc-skbio-gpu-array-api.html">
+<meta property="og:image" content="https://abikhn.me/pf.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GSoC 2026: Making scikit-bio&#x27;s Distance Matrices GPU-Capable">
+<meta name="twitter:description" content="A progress update from my GSoC 2026 project: bringing first-class GPU support to scikit-bio&#x27;s distance workflows through the Array API, so a distance matrix that already lives in GPU memory can flow...">
+<meta name="twitter:image" content="https://abikhn.me/pf.jpg">
+<!--/meta-->
 </head>
-<body>
+<body class="notebook">
 
-<header>
-  <nav>
-    <div class="nav-container">
-      <h1><a href="../index.html">Abid Khan</a></h1>
-      <a href="index.html" class="nav-back">← All Posts</a>
-    </div>
-  </nav>
-</header>
+<!--rail-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail"><div class="rail-in"><a class="name" href="/">Abid Khan</a><nav aria-label="Main"><a href="/research.html">Research</a><a href="/gpu.html">GPU</a><a href="/open-source.html">Open source</a><a href="/animals.html">Animals</a><a href="/log/" aria-current=page>Log</a></nav></div><div class="rail-ticker mono" data-ticker>last merged: loading the ledger</div></header>
+<!--/rail-->
 
-<main>
+<main id="main">
   <section class="post-hero">
     <div class="post-hero-inner">
-      <span class="post-eyebrow">GSoC 2026 · Milestone 3 of 4 · scikit-bio</span>
+      <span class="post-eyebrow">GSoC 2026 &#183; Milestone 3 of 4 &#183; scikit-bio</span>
       <h1>Making scikit-bio's Distance Matrices GPU-Capable</h1>
       <p class="post-hero-lead">A progress update from my GSoC 2026 project: bringing first-class GPU support to scikit-bio's distance workflows through the Array API, so a distance matrix that already lives in GPU memory can flow through functions like PERMANOVA and Mantel without a round-trip to the CPU.</p>
       <div class="post-meta-row">
@@ -42,8 +43,8 @@
         <span class="badge purple">Development branch</span>
       </div>
       <div class="post-hero-links">
-        <a href="gsoc-scikit-bio-numba.html#milestones" class="btn-primary">← GSoC hub</a>
-        <a href="gsoc-milestone-2-cpu-numba-complete.html" class="btn-ghost">← Milestone 2</a>
+        <a href="/blog/gsoc-scikit-bio-numba.html#milestones" class="btn-primary">&#8592; GSoC hub</a>
+        <a href="/blog/gsoc-milestone-2-cpu-numba-complete.html" class="btn-ghost">&#8592; Milestone 2</a>
       </div>
     </div>
   </section>
@@ -73,13 +74,13 @@
 
     <article class="post-article">
       <div class="callout green">
-        <p><strong>Update:</strong> this DistanceMatrix work has merged, and PERMANOVA and Mantel now have GPU support built on top of it. For the follow-up, read: <a href="gsoc-skbio-permanova-mantel-gpu.html">GPU Support Lands for PERMANOVA and Mantel →</a></p>
+        <p><strong>Update:</strong> this DistanceMatrix work has merged, and PERMANOVA and Mantel now have GPU support built on top of it. For the follow-up, read: <a href="/blog/gsoc-skbio-permanova-mantel-gpu.html">GPU Support Lands for PERMANOVA and Mantel &#8594;</a></p>
       </div>
       <section id="status">
         <span class="section-label">Progress</span>
         <h2>Where things stand</h2>
-        <p>The first phase of the project — replacing selected Cython hot paths with Numba CPU implementations — has landed upstream. PERMANOVA and Mantel now have an optional Numba compute engine, selectable per call, with numerical agreement asserted against the existing implementations and coverage measured with the JIT disabled.</p>
-        <p>With the CPU story in place, the project moved to the part that motivated it in the first place: <strong>GPU support</strong>. The goal is not just "run faster on a GPU," but something more structural — let scientific data that is <em>already on the GPU</em> stay there as it passes through scikit-bio's distance functions.</p>
+        <p>The first phase of the project &#8212; replacing selected Cython hot paths with Numba CPU implementations &#8212; has landed upstream. PERMANOVA and Mantel now have an optional Numba compute engine, selectable per call, with numerical agreement asserted against the existing implementations and coverage measured with the JIT disabled.</p>
+        <p>With the CPU story in place, the project moved to the part that motivated it in the first place: <strong>GPU support</strong>. The goal is not just "run faster on a GPU," but something more structural &#8212; let scientific data that is <em>already on the GPU</em> stay there as it passes through scikit-bio's distance functions.</p>
       </section>
 
       <section id="dispatch">
@@ -95,7 +96,7 @@
             <tr><td class="td-em">In GPU memory (CuPy / PyTorch / JAX)</td><td>A GPU-capable backend, with the Array API path as the vendor-neutral layer</td></tr>
           </tbody>
         </table>
-        <p>Downgrading from GPU to CPU is allowed when no suitable GPU backend is present; silently promoting CPU data onto the GPU is not. The Array API (<code>xp</code>) layer is the safety net that runs correctly on any compliant backend — NumPy, CuPy, PyTorch, or JAX — from a single implementation.</p>
+        <p>Downgrading from GPU to CPU is allowed when no suitable GPU backend is present; silently promoting CPU data onto the GPU is not. The Array API (<code>xp</code>) layer is the safety net that runs correctly on any compliant backend &#8212; NumPy, CuPy, PyTorch, or JAX &#8212; from a single implementation.</p>
       </section>
 
       <section id="dm">
@@ -113,7 +114,7 @@
           </div>
           <div class="info-card highlight-card">
             <h4>NumPy path unchanged</h4>
-            <p>Every new branch is guarded, so behaviour for ordinary NumPy inputs is byte-for-byte identical — no regressions for existing users.</p>
+            <p>Every new branch is guarded, so behaviour for ordinary NumPy inputs is byte-for-byte identical &#8212; no regressions for existing users.</p>
           </div>
         </div>
         <p>This first-class class support is the foundation the function-level GPU work builds on, and it went up as a focused pull request against the project's development branch.</p>
@@ -122,7 +123,7 @@
       <section id="functions">
         <span class="section-label">Functions</span>
         <h2>PERMANOVA & Mantel on the Array API</h2>
-        <p>Both statistics were given an Array API compute path so the whole calculation — the test statistic and the Monte-Carlo permutation distribution — runs in the array namespace, keeping the matrix on its device.</p>
+        <p>Both statistics were given an Array API compute path so the whole calculation &#8212; the test statistic and the Monte-Carlo permutation distribution &#8212; runs in the array namespace, keeping the matrix on its device.</p>
         <p>A couple of details made this exact rather than approximate:</p>
         <ul>
           <li>PERMANOVA's within-group sum of squares and pseudo-F reduce to a handful of Array API reductions, reusing the same permutation scheme as the reference so p-values match exactly for a given seed.</li>
@@ -145,7 +146,7 @@
           </tbody>
         </table>
         <div class="callout green">
-          <p>A distance matrix built directly on an AMD Instinct MI210 was run through the distance-class test suite on the GPU — construction, validation, reordering, copy and filter all behaved correctly on real hardware, not just in a CPU stand-in.</p>
+          <p>A distance matrix built directly on an AMD Instinct MI210 was run through the distance-class test suite on the GPU &#8212; construction, validation, reordering, copy and filter all behaved correctly on real hardware, not just in a CPU stand-in.</p>
         </div>
       </section>
 
@@ -153,8 +154,8 @@
         <span class="section-label">Notes</span>
         <h2>Engineering notes</h2>
         <ul>
-          <li><strong>Portability bites in small places.</strong> An operation that worked on NumPy needed an explicit axis on another backend — the kind of gap you only find by actually running on multiple backends, not by reading docs.</li>
-          <li><strong>Device placement is invisible until it isn't.</strong> Intermediate index arrays have to be created on the same device as the data; on a single-device backend this is free, but on a CPU/GPU split it has to be explicit. Testing only on CPU hides this — verifying on a real GPU surfaced it.</li>
+          <li><strong>Portability bites in small places.</strong> An operation that worked on NumPy needed an explicit axis on another backend &#8212; the kind of gap you only find by actually running on multiple backends, not by reading docs.</li>
+          <li><strong>Device placement is invisible until it isn't.</strong> Intermediate index arrays have to be created on the same device as the data; on a single-device backend this is free, but on a CPU/GPU split it has to be explicit. Testing only on CPU hides this &#8212; verifying on a real GPU surfaced it.</li>
           <li><strong>A fallback path is worth keeping.</strong> Making the Array API layer the safety net means correctness never depends on a specialised kernel being available, which keeps the fast paths honest.</li>
           <li><strong>Match the codebase, don't reinvent it.</strong> Pushing the backend-awareness down into shared helper functions kept the class methods clean and reused existing structure instead of duplicating logic inline.</li>
         </ul>
@@ -163,33 +164,24 @@
       <section id="next">
         <span class="section-label">Ahead</span>
         <h2>What's next</h2>
-        <p>This DistanceMatrix support has since merged, and PERMANOVA and Mantel now build on it with their own GPU-resident Array API path — covered in the <a href="gsoc-skbio-permanova-mantel-gpu.html">next update</a>. From here the near-term arc continues toward improving actual GPU performance (a Numba <code>@cuda.jit</code>/<code>@hip.jit</code> kernel backend) and bringing the ordination path (PCoA and its centering step) along too. Work proceeds as stacked pull requests against the development branch so review and the next step can happen in parallel.</p>
+        <p>This DistanceMatrix support has since merged, and PERMANOVA and Mantel now build on it with their own GPU-resident Array API path &#8212; covered in the <a href="/blog/gsoc-skbio-permanova-mantel-gpu.html">next update</a>. From here the near-term arc continues toward improving actual GPU performance (a Numba <code>@cuda.jit</code>/<code>@hip.jit</code> kernel backend) and bringing the ordination path (PCoA and its centering step) along too. Work proceeds as stacked pull requests against the development branch so review and the next step can happen in parallel.</p>
         <div class="callout amber">
-          <p>The through-line stays the same as the proposal: one readable source of truth that runs fast on the CPU and, when the data is already on a GPU, stays there — across vendors.</p>
+          <p>The through-line stays the same as the proposal: one readable source of truth that runs fast on the CPU and, when the data is already on a GPU, stays there &#8212; across vendors.</p>
         </div>
       </section>
     </article>
   </div>
 
   <nav class="post-footer-nav">
-    <a href="gsoc-milestone-2-cpu-numba-complete.html" class="btn-ghost">← Milestone 2</a>
-    <a href="gsoc-skbio-permanova-mantel-gpu.html" class="btn-ghost">Next: PERMANOVA & Mantel GPU support →</a>
+    <a href="/blog/gsoc-milestone-2-cpu-numba-complete.html" class="btn-ghost">&#8592; Milestone 2</a>
+    <a href="/blog/gsoc-skbio-permanova-mantel-gpu.html" class="btn-ghost">Next: PERMANOVA & Mantel GPU support &#8594;</a>
   </nav>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <strong>Abid Khan</strong>
-      <span class="footer-muted">Builder, Operator, Shipper</span>
-    </div>
-    <div class="footer-links">
-      <a href="../index.html">Portfolio</a>
-      <a href="index.html">Blog</a>
-      <a href="https://github.com/LarytheLord" target="_blank">GitHub</a>
-    </div>
-  </div>
-</footer>
+<!--foot-->
+<footer class="foot"><div class="wrap"><nav aria-label="Elsewhere"><a href="/Abid-Khan-CV.pdf">CV</a><a href="https://github.com/LarytheLord">GitHub</a><a href="https://linkedin.com/in/abikhn">LinkedIn</a><a href="https://x.com/larysonlawliet">X</a><a class="mail" href="/Abid-Khan-CV.pdf" data-u="llawlietbagsum" data-d="gmail.com">Email</a></nav><nav aria-label="More rooms"><a href="/builds.html">Builds</a><a href="/community.html">Community</a><a href="/garage.html">Garage</a></nav><p class="sp">Counts and dates on this site were checked on 21 Dec 2026. Every number has a source in data/claims.json.</p></div></footer>
+<script src="/js/site.js" defer></script>
+<!--/foot-->
 
 </body>
 </html>

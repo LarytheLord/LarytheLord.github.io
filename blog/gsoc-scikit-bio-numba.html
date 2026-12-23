@@ -1,27 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GSoC 2026 with NumFOCUS/scikit-bio — Numba-Optimized Bioinformatics</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/post.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B2B29'/%3E%3Cpath d='M8 24 16 7l8 17' fill='none' stroke='%23F2EEE6' stroke-width='3'/%3E%3Cpath d='M11 19h10' stroke='%23F2EEE6' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<!--meta-->
+<title>GSoC 2026 with NumFOCUS/scikit-bio  -  Numba-Optimized Bioinformatics</title>
+<meta name="description" content="I was accepted into Google Summer of Code 2026 with NumFOCUS/scikit-bio for a 350-hour project replacing performance-critical Cython paths with Numba CPU and GPU implementations.">
+<link rel="canonical" href="https://abikhn.me/blog/gsoc-scikit-bio-numba.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Abid Khan">
+<meta property="og:title" content="GSoC 2026 with NumFOCUS/scikit-bio  -  Numba-Optimized Bioinformatics">
+<meta property="og:description" content="I was accepted into Google Summer of Code 2026 with NumFOCUS/scikit-bio for a 350-hour project replacing performance-critical Cython paths with Numba CPU and GPU implementations.">
+<meta property="og:url" content="https://abikhn.me/blog/gsoc-scikit-bio-numba.html">
+<meta property="og:image" content="https://abikhn.me/pf.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GSoC 2026 with NumFOCUS/scikit-bio  -  Numba-Optimized Bioinformatics">
+<meta name="twitter:description" content="I was accepted into Google Summer of Code 2026 with NumFOCUS/scikit-bio for a 350-hour project replacing performance-critical Cython paths with Numba CPU and GPU implementations.">
+<meta name="twitter:image" content="https://abikhn.me/pf.jpg">
+<!--/meta-->
 </head>
-<body>
+<body class="notebook">
 
-<header>
-  <nav>
-    <div class="nav-container">
-      <h1><a href="../index.html">Abid Khan</a></h1>
-      <a href="index.html" class="nav-back">← All Posts</a>
-    </div>
-  </nav>
-</header>
+<!--rail-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail"><div class="rail-in"><a class="name" href="/">Abid Khan</a><nav aria-label="Main"><a href="/research.html">Research</a><a href="/gpu.html">GPU</a><a href="/open-source.html">Open source</a><a href="/animals.html">Animals</a><a href="/log/" aria-current=page>Log</a></nav></div><div class="rail-ticker mono" data-ticker>last merged: loading the ledger</div></header>
+<!--/rail-->
 
-<main>
+<main id="main">
   <section class="post-hero">
     <div class="post-hero-inner">
-      <span class="post-eyebrow">GSoC 2026 · NumFOCUS · scikit-bio</span>
+      <span class="post-eyebrow">GSoC 2026 &#183; NumFOCUS &#183; scikit-bio</span>
       <h1>GSoC 2026: Bringing Numba-Optimized Performance to scikit-bio</h1>
       <p class="post-hero-lead">I was accepted into Google Summer of Code 2026 with NumFOCUS/scikit-bio for a 350-hour project replacing performance-critical Cython paths with Numba CPU and GPU implementations.</p>
       <div class="post-meta-row">
@@ -31,8 +43,8 @@
         <span class="badge purple">Scientific Python</span>
       </div>
       <div class="post-hero-links">
-        <a href="https://github.com/scikit-bio/scikit-bio" target="_blank" class="btn-primary">scikit-bio ↗</a>
-        <a href="https://summerofcode.withgoogle.com/programs/2026/organizations/numfocus" target="_blank" class="btn-ghost">NumFOCUS GSoC →</a>
+        <a href="https://github.com/scikit-bio/scikit-bio" target="_blank" class="btn-primary">scikit-bio &#8599;</a>
+        <a href="https://summerofcode.withgoogle.com/programs/2026/organizations/numfocus" target="_blank" class="btn-ghost">NumFOCUS GSoC &#8594;</a>
       </div>
     </div>
   </section>
@@ -64,7 +76,7 @@
 
     <article class="post-article">
       <div class="callout green">
-        <p><strong>This page is the hub for the whole project.</strong> The background below covers why the project exists and what was proposed; the <a href="#milestones">Milestones</a> section is where each piece of shipped work lives, in order, from the first Numba CPU port through the current GPU work. Latest: <a href="gsoc-skbio-permanova-mantel-gpu.html">GPU support for PERMANOVA and Mantel →</a></p>
+        <p><strong>This page is the hub for the whole project.</strong> The background below covers why the project exists and what was proposed; the <a href="#milestones">Milestones</a> section is where each piece of shipped work lives, in order, from the first Numba CPU port through the current GPU work. Latest: <a href="/blog/gsoc-skbio-permanova-mantel-gpu.html">GPU support for PERMANOVA and Mantel &#8594;</a></p>
       </div>
       <section id="acceptance">
         <span class="section-label">Announcement</span>
@@ -232,37 +244,37 @@ def center_distance_matrix_numba(D):
         <p>Everything shipped on this project so far, in order. Each card links to the full write-up for that milestone: what shipped, the PRs behind it, and the engineering lessons that came out of it.</p>
         <div class="pr-list">
           <div class="pr-entry">
-            <span class="pr-repo-badge">Milestone 1 · May 2026</span>
+            <span class="pr-repo-badge">Milestone 1 &#183; May 2026</span>
             <div>
-              <h4><a href="gsoc-milestone-1-cpu-numba-first-week.html">First Numba CPU Ports: Mantel and PERMANOVA</a></h4>
+              <h4><a href="/blog/gsoc-milestone-1-cpu-numba-first-week.html">First Numba CPU Ports: Mantel and PERMANOVA</a></h4>
               <p>The first week of coding: direct Cython-to-Numba ports of Mantel's Pearson helper (#2464, merged) and its CI infrastructure (#2468, merged), plus PERMANOVA's s_W helper (#2470, opened). Includes the Numba 0.65.1 parfor cycle bug and the workaround for it.</p>
             </div>
           </div>
           <div class="pr-entry">
-            <span class="pr-repo-badge">Milestone 2 · June 2026</span>
+            <span class="pr-repo-badge">Milestone 2 &#183; June 2026</span>
             <div>
-              <h4><a href="gsoc-milestone-2-cpu-numba-complete.html">CPU Numba Performance, Merged</a></h4>
-              <p>PERMANOVA's Numba path merged (#2470), then went through a full performance arc — permutation-axis parallelism (#2484), coverage tooling (#2486), and the row-tile kernel breakthrough (#2488) — before landing on <code>main</code> (#2490) at roughly 8x over single-permutation Cython.</p>
+              <h4><a href="/blog/gsoc-milestone-2-cpu-numba-complete.html">CPU Numba Performance, Merged</a></h4>
+              <p>PERMANOVA's Numba path merged (#2470), then went through a full performance arc &#8212; permutation-axis parallelism (#2484), coverage tooling (#2486), and the row-tile kernel breakthrough (#2488) &#8212; before landing on <code>main</code> (#2490) at roughly 8x over single-permutation Cython.</p>
             </div>
           </div>
           <div class="pr-entry">
-            <span class="pr-repo-badge">Milestone 3 · July 2026</span>
+            <span class="pr-repo-badge">Milestone 3 &#183; July 2026</span>
             <div>
-              <h4><a href="gsoc-skbio-gpu-array-api.html">Making scikit-bio's Distance Matrices GPU-Capable</a></h4>
-              <p>With the CPU engine done, <code>DistanceMatrix</code> itself learned to hold a GPU-resident buffer (PR #2499, merged) — the foundation the function-level GPU work builds on, verified on a real AMD Instinct MI210.</p>
+              <h4><a href="/blog/gsoc-skbio-gpu-array-api.html">Making scikit-bio's Distance Matrices GPU-Capable</a></h4>
+              <p>With the CPU engine done, <code>DistanceMatrix</code> itself learned to hold a GPU-resident buffer (PR #2499, merged) &#8212; the foundation the function-level GPU work builds on, verified on a real AMD Instinct MI210.</p>
             </div>
           </div>
           <div class="pr-entry">
-            <span class="pr-repo-badge">Milestone 4 · July 2026</span>
+            <span class="pr-repo-badge">Milestone 4 &#183; July 2026</span>
             <div>
-              <h4><a href="gsoc-skbio-permanova-mantel-gpu.html">GPU Support Lands for PERMANOVA and Mantel</a></h4>
+              <h4><a href="/blog/gsoc-skbio-permanova-mantel-gpu.html">GPU Support Lands for PERMANOVA and Mantel</a></h4>
               <p>PERMANOVA and Mantel now dispatch on where the distance matrix lives, computing through the Array API on a GPU-resident matrix with the exact same semantics as the NumPy path (PR #2503, merged).</p>
             </div>
           </div>
           <div class="pr-entry">
             <span class="pr-repo-badge">Milestone 5 &middot; December 2026</span>
             <div>
-              <h4><a href="gsoc-milestone-5-permdisp-gpu-condensed.html">PERMDISP on the GPU, and Faster Condensed Matrices</a></h4>
+              <h4><a href="/blog/gsoc-milestone-5-permdisp-gpu-condensed.html">PERMDISP on the GPU, and Faster Condensed Matrices</a></h4>
               <p>PERMDISP gets a GPU kernel for NVIDIA and AMD (#2597, #2649), the NVIDIA kernels move to numba-cuda-mlir (#2622), and Mantel on a condensed matrix gets about 5x faster (#2706). All merged.</p>
             </div>
           </div>
@@ -285,24 +297,15 @@ def center_distance_matrix_numba(D):
   </div>
 
   <nav class="post-footer-nav">
-    <a href="index.html" class="btn-ghost">← All Posts</a>
-    <a href="oss-contributions.html" class="btn-ghost">Next: OSS Contributions →</a>
+    <a href="/log/" class="btn-ghost">&#8592; All Posts</a>
+    <a href="/blog/oss-contributions.html" class="btn-ghost">Next: OSS Contributions &#8594;</a>
   </nav>
 </main>
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-left">
-      <strong>Abid Khan</strong>
-      <span class="footer-muted">Builder, Operator, Shipper</span>
-    </div>
-    <div class="footer-links">
-      <a href="../index.html">Portfolio</a>
-      <a href="index.html">Blog</a>
-      <a href="https://github.com/LarytheLord" target="_blank">GitHub</a>
-    </div>
-  </div>
-</footer>
+<!--foot-->
+<footer class="foot"><div class="wrap"><nav aria-label="Elsewhere"><a href="/Abid-Khan-CV.pdf">CV</a><a href="https://github.com/LarytheLord">GitHub</a><a href="https://linkedin.com/in/abikhn">LinkedIn</a><a href="https://x.com/larysonlawliet">X</a><a class="mail" href="/Abid-Khan-CV.pdf" data-u="llawlietbagsum" data-d="gmail.com">Email</a></nav><nav aria-label="More rooms"><a href="/builds.html">Builds</a><a href="/community.html">Community</a><a href="/garage.html">Garage</a></nav><p class="sp">Counts and dates on this site were checked on 21 Dec 2026. Every number has a source in data/claims.json.</p></div></footer>
+<script src="/js/site.js" defer></script>
+<!--/foot-->
 
 </body>
 </html>
