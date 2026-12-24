@@ -166,18 +166,12 @@ POSTS = [  # file, shown date, sort key
     ("gsoc-scikit-bio-numba", "May 2026", "2026-05-07g"),
     ("oss-contributions", "May 2026", "2026-05-07f"),
     ("recent-github-work", "May 2026", "2026-05-07e"),
-    ("research-roadmap", "May 2026", "2026-05-07d"),
     ("open-permit", "May 2026", "2026-05-07c"),
     ("afog", "May 2026", "2026-05-07b"),
     ("adventurers-guild", "May 2026", "2026-05-07a"),
-    ("knight-medicare", "May 2026", "2026-05-06z"),
-    ("open-paws-india", "May 2026", "2026-05-06y"),
     ("rag-chatbot", "May 2026", "2026-05-06x"),
     ("gemini-ambassador", "May 2026", "2026-05-06w"),
     ("lunabot", "May 2026", "2026-05-06v"),
-    ("infrastructure", "May 2026", "2026-05-06u"),
-    ("building-in-public", "May 2026", "2026-05-06t"),
-    ("claude-code", "May 2026", "2026-05-06s"),
 ]
 
 def post_info(slug):
