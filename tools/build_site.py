@@ -17,7 +17,7 @@ CLAIMS = {k: v for k, v in json.loads((ROOT / "data" / "claims.json").read_text(
 ASOF = "21 Dec 2026"
 NAV = [("Research", "/research.html"), ("GPU", "/gpu.html"), ("Open source", "/open-source.html"),
        ("Animals", "/animals.html"), ("Log", "/log/")]
-OG_IMAGE = SITE + "/pf.jpg"
+OG_IMAGE = SITE + "/og.png"
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
         "%3Crect width='32' height='32' fill='%232B2B29'/%3E%3Cpath d='M8 24 16 7l8 17' fill='none' "
         "stroke='%23F2EEE6' stroke-width='3'/%3E%3Cpath d='M11 19h10' stroke='%23F2EEE6' stroke-width='3'/%3E%3C/svg%3E")
@@ -36,7 +36,7 @@ def head_meta(title, desc, path, extra=""):
             f'<link rel="canonical" href="{u}">\n<meta property="og:type" content="website">\n'
             f'<meta property="og:site_name" content="Abid Khan">\n<meta property="og:title" content="{t}">\n'
             f'<meta property="og:description" content="{d}">\n<meta property="og:url" content="{u}">\n'
-            f'<meta property="og:image" content="{OG_IMAGE}">\n<meta name="twitter:card" content="summary">\n'
+            f'<meta property="og:image" content="{OG_IMAGE}">\n<meta name="twitter:card" content="summary_large_image">\n'
             f'<meta name="twitter:title" content="{t}">\n<meta name="twitter:description" content="{d}">\n'
             f'<meta name="twitter:image" content="{OG_IMAGE}">\n{extra}<!--/meta-->')
 
